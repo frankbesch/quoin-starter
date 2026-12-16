@@ -1,0 +1,49 @@
+{
+ "prompt": "Set up Quoin in this folder from github.com/frankbesch/quoin-starter. Follow INSTALL.md.",
+ "pages": [
+  {"part": "Install", "title": "Get an app that can open a folder", "steps": [
+    {"t": "Use a computer, not a phone. A chat in the browser cannot save files to your folder."},
+    {"t": "Use ChatGPT? Install the ChatGPT desktop app and sign in. Choose Codex in the sidebar.", "c": "chatgpt.com/download"},
+    {"t": "Use Claude? Install the Claude desktop app and sign in. Open the Code tab. It needs a paid plan.", "c": "claude.com/download"},
+    {"t": "Make a new, empty folder in Documents. Name it Quoin."}],
+   "see": "One app, signed in. One empty folder named Quoin."},
+  {"part": "Install", "title": "Point your AI app at Quoin", "steps": [
+    {"t": "In the app, open the folder Quoin. In Claude, choose Local first."},
+    {"t": "Type this line and press Return:", "c": "@prompt"},
+    {"t": "The app may ask before it downloads or copies. Read each question, then choose."}],
+   "see": "A list of the files it added. Then its first question: what is your name and role?"},
+  {"part": "Install", "title": "Answer up to eight questions", "steps": [
+    {"t": "Give short answers, one at a time. Skip any question you want."},
+    {"t": "Read the rulebook it drafts. Tell it which lines are wrong."},
+    {"t": "When it is right, type:", "c": "The draft is right. Save it."}],
+   "see": "Your rules, saved in the file quoin/RULEBOOK.md."},
+  {"part": "Install", "title": "Prove that it works", "steps": [
+    {"t": "Open a new session in the same folder."},
+    {"t": "Type:", "c": "What are my Quoin rules? Quote the file."},
+    {"t": "Open quoin/RULEBOOK.md yourself and compare."}],
+   "see": "Your own rules, quoted back. If not, type: Read AGENTS.md first."},
+  {"part": "Bring your history", "title": "Ask for your old chats", "steps": [
+    {"t": "ChatGPT, on the web: profile menu, Settings, Data controls. Under Export data, select Export, then Confirm export."},
+    {"t": "Claude, on the web or desktop: Settings, Privacy, Export data."},
+    {"t": "Ask early. ChatGPT can take up to 7 days. Each download link ends after 24 hours."}],
+   "see": "A message with a download link. ChatGPT Business and Enterprise have no export button. A Claude work account needs its owner to allow it."},
+  {"part": "Bring your history", "title": "Keep what still matters", "steps": [
+    {"t": "Unzip each export into its own folder, inside Quoin/history. If OneDrive or iCloud syncs Quoin, the export goes there too."},
+    {"t": "Type:", "c": "import my history"},
+    {"t": "Name the clients and topics to leave out. Then pick up to ten chats."},
+    {"t": "Approve each line before it is saved."}],
+   "see": "Old rules, decisions and open work, now in files you own."},
+  {"part": "Use it every day", "title": "Four words run the day", "steps": [
+    {"t": "Where did we stop, and what is next?", "c": "start"},
+    {"t": "Write the goal, files, finish line and test before the work.", "c": "brief: your task"},
+    {"t": "Run the test and show me the result.", "c": "check"},
+    {"t": "Save what we decided and what comes next.", "c": "wrap"}],
+   "see": "Tomorrow, a new session starts where today stopped."},
+  {"part": "Use it every day", "title": "Make it yours", "steps": [
+    {"t": "It made a mistake? Save the correction. A lesson that repeats becomes a rule.", "c": "lesson: what to do instead"},
+    {"t": "You made a choice? Save it.", "c": "decision: what we chose"},
+    {"t": "Once a week, test that it still reads your files.", "c": "test"},
+    {"t": "Rules are requests, so read the work. Keep client data out until you have read your app's data terms."}],
+   "see": "Your copy starts to differ from the starter. That is the goal."}
+ ]
+}

@@ -1,0 +1,4 @@
+# Keep exported chats out of git.
+*
+!.gitignore
+!README.md

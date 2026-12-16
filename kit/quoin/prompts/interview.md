@@ -32,7 +32,8 @@ Writing rules for the draft:
 
 - Keep it under 40 lines.
 - Use short, plain sentences in the active voice.
-- Turn my answer to question 8 into one rule.
+- If I answered question 8, turn it into one rule.
+- Add each action from my answer to question 4 to the list in `quoin/NEEDS-MY-YES.md`. Show me those lines with the draft.
 - Do not claim the rulebook enforces anything. A rule is a request.
 
 Show the draft in the chat. Do not write or change any file until I say so.

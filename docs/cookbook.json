@@ -5,12 +5,12 @@
     {"t": "Use a computer, not a phone. A chat in the browser cannot save files to your folder."},
     {"t": "Use ChatGPT? Install the ChatGPT desktop app and sign in. Choose Codex in the sidebar.", "c": "chatgpt.com/download"},
     {"t": "Use Claude? Install the Claude desktop app and sign in. Open the Code tab. It needs a paid plan.", "c": "claude.com/download"},
-    {"t": "Make a new, empty folder in Documents. Name it Quoin."}],
+    {"t": "Make a new, empty folder. Name it Quoin. Put it in your user folder, next to Documents, not inside it. OneDrive or iCloud may copy Documents to the cloud."}],
    "see": "One app, signed in. One empty folder named Quoin."},
   {"part": "Install", "title": "Point your AI app at Quoin", "steps": [
     {"t": "In the app, open the folder Quoin. In Claude, choose Local first."},
     {"t": "Type this line and press Return:", "c": "@prompt"},
-    {"t": "The app may ask before it downloads or copies. Read each question, then choose."}],
+    {"t": "The app asks before it acts. Allow the download from github.com/frankbesch/quoin-starter and the copy into Quoin. Say no to anything else."}],
    "see": "A list of the files it added. Then its first question: what is your name and role?"},
   {"part": "Install", "title": "Answer up to eight questions", "steps": [
     {"t": "Give short answers, one at a time. Skip any question you want."},
@@ -28,22 +28,22 @@
     {"t": "Ask early. ChatGPT can take up to 7 days. Each download link ends after 24 hours."}],
    "see": "A message with a download link. ChatGPT Business and Enterprise have no export button. A Claude work account needs its owner to allow it."},
   {"part": "Bring your history", "title": "Keep what still matters", "steps": [
-    {"t": "Unzip each export into its own folder, inside Quoin/history. If OneDrive or iCloud syncs Quoin, the export goes there too."},
+    {"t": "Read your AI app's data terms first: what it reads goes to that company. Then unzip each export into its own folder, inside Quoin/history."},
     {"t": "Type:", "c": "import my history"},
     {"t": "Name the clients and topics to leave out. Then pick up to ten chats."},
     {"t": "Approve each line before it is saved."}],
    "see": "Old rules, decisions and open work, now in files you own."},
-  {"part": "Use it every day", "title": "Four words run the day", "steps": [
-    {"t": "Where did we stop, and what is next?", "c": "start"},
-    {"t": "Write the goal, files, finish line and test before the work.", "c": "brief: your task"},
-    {"t": "Run the test and show me the result.", "c": "check"},
-    {"t": "Save what we decided and what comes next.", "c": "wrap"}],
+  {"part": "Use it every day", "title": "Type four words a day", "steps": [
+    {"t": "To see where you stopped and what is next, type:", "c": "start"},
+    {"t": "Before a task, type this with your own task. If its four lines are right, say go.", "c": "brief: your task"},
+    {"t": "To test the work and see the result, type:", "c": "check"},
+    {"t": "To save what you decided and what comes next, type:", "c": "wrap"}],
    "see": "Tomorrow, a new session starts where today stopped."},
   {"part": "Use it every day", "title": "Make it yours", "steps": [
-    {"t": "It made a mistake? Save the correction. A lesson that repeats becomes a rule.", "c": "lesson: what to do instead"},
-    {"t": "You made a choice? Save it.", "c": "decision: what we chose"},
-    {"t": "Once a week, test that it still reads your files.", "c": "test"},
-    {"t": "Rules are requests, so read the work. Keep client data out until you have read your app's data terms."}],
+    {"t": "It made a mistake? Type the correction. When a lesson repeats, the agent proposes a rule.", "c": "lesson: what to do instead"},
+    {"t": "You made a choice? Type it.", "c": "decision: what we chose"},
+    {"t": "Once a week, in a new session, type:", "c": "test"},
+    {"t": "Rules are requests, so read the work before you use it."}],
    "see": "Your copy starts to differ from the starter. That is the goal."}
  ]
 }

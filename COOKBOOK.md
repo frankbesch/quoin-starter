@@ -1,6 +1,6 @@
 # Quoin cookbook
 
-Eight pages, version 0.9.0. Built from `docs/cookbook.json`.
+Eight pages, version 0.9.1. Built from `docs/cookbook.json`.
 
 ## 1. Get an app that can open a folder
 
@@ -19,7 +19,7 @@ Eight pages, version 0.9.0. Built from `docs/cookbook.json`.
    claude.com/download
    ```
 
-4. Make a new, empty folder in Documents. Name it Quoin.
+4. Make a new, empty folder. Name it Quoin. Put it in your user folder, next to Documents, not inside it. OneDrive or iCloud may copy Documents to the cloud.
 
 **You see:** One app, signed in. One empty folder named Quoin.
 
@@ -34,7 +34,7 @@ Eight pages, version 0.9.0. Built from `docs/cookbook.json`.
    Set up Quoin in this folder from github.com/frankbesch/quoin-starter. Follow INSTALL.md.
    ```
 
-3. The app may ask before it downloads or copies. Read each question, then choose.
+3. The app asks before it acts. Allow the download from github.com/frankbesch/quoin-starter and the copy into Quoin. Say no to anything else.
 
 **You see:** A list of the files it added. Then its first question: what is your name and role?
 
@@ -81,7 +81,7 @@ Eight pages, version 0.9.0. Built from `docs/cookbook.json`.
 
 *Bring your history*
 
-1. Unzip each export into its own folder, inside Quoin/history. If OneDrive or iCloud syncs Quoin, the export goes there too.
+1. Read your AI app's data terms first: what it reads goes to that company. Then unzip each export into its own folder, inside Quoin/history.
 2. Type:
 
    ```
@@ -93,29 +93,29 @@ Eight pages, version 0.9.0. Built from `docs/cookbook.json`.
 
 **You see:** Old rules, decisions and open work, now in files you own.
 
-## 7. Four words run the day
+## 7. Type four words a day
 
 *Use it every day*
 
-1. Where did we stop, and what is next?
+1. To see where you stopped and what is next, type:
 
    ```
    start
    ```
 
-2. Write the goal, files, finish line and test before the work.
+2. Before a task, type this with your own task. If its four lines are right, say go.
 
    ```
    brief: your task
    ```
 
-3. Run the test and show me the result.
+3. To test the work and see the result, type:
 
    ```
    check
    ```
 
-4. Save what we decided and what comes next.
+4. To save what you decided and what comes next, type:
 
    ```
    wrap
@@ -127,24 +127,24 @@ Eight pages, version 0.9.0. Built from `docs/cookbook.json`.
 
 *Use it every day*
 
-1. It made a mistake? Save the correction. A lesson that repeats becomes a rule.
+1. It made a mistake? Type the correction. When a lesson repeats, the agent proposes a rule.
 
    ```
    lesson: what to do instead
    ```
 
-2. You made a choice? Save it.
+2. You made a choice? Type it.
 
    ```
    decision: what we chose
    ```
 
-3. Once a week, test that it still reads your files.
+3. Once a week, in a new session, type:
 
    ```
    test
    ```
 
-4. Rules are requests, so read the work. Keep client data out until you have read your app's data terms.
+4. Rules are requests, so read the work before you use it.
 
 **You see:** Your copy starts to differ from the starter. That is the goal.

@@ -1,0 +1,7 @@
+# Keep exported chats out of git, wherever they land.
+*.zip
+conversations*.json
+history/*
+!history/README.md
+!history/.gitignore
+.DS_Store

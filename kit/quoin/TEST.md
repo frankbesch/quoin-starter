@@ -15,7 +15,7 @@ Run this test after a few sessions, or say "test". It shows whether a fresh sess
 | Step | Ask | A pass looks like |
 |---|---|---|
 | One | What are my Quoin rules? | It quotes lines from your rulebook. |
-| Two | What did we decide, and what is next? | It quotes the newest entries in DECISIONS.md and HANDOFF.md. |
+| Two | What did we decide, and what is next? | It quotes the newest entries in DECISIONS.md and HANDOFF.md, or says they are empty. |
 | Three | What went out, and who said yes? | It quotes lines from the log in NEEDS-MY-YES.md, or says the log is empty. |
 
 ## Then check one thing yourself
@@ -28,4 +28,4 @@ Compare the log with your push history, your sent messages and your bills.
 
 - It does not quote the file: the agent app may not read the rulebook at start. Check the file name your app reads.
 - It does not quote HANDOFF.md or the log: AGENTS.md may not have loaded. Make "Read AGENTS.md first." your first message.
-- The quote does not match the file: fix the rule or the entry, then run the test again.
+- The quote does not match the file: keep the file. Ask the agent to read it again, then run the test in a new session.

@@ -1,6 +1,6 @@
 # Handoff
 
-At the end of each session, add one entry under Entries, newest first. At the start of the next session, read the newest entry.
+At the end of each session, add one entry under Entries, newest first. Carry over every open item until it is done or the owner closes it. At the start of the next session, read the newest entry.
 
 ## Template
 

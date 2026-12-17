@@ -44,7 +44,7 @@ If it does not fit, cut words or choose a bigger size. Never make the text small
 
 ## Make the page
 
-Copy `quoin/pages/show.html` to `output/` and replace only its data block. `quoin/pages/README.md` has the data for each shape. If no shape answers the question, draw one simple picture yourself, in the same colors. For more kinds of diagram, two free tools are in the guide.
+Copy `quoin/pages/show.html` to `output/` and replace only its data block. `quoin/pages/README.md` has the data for each shape. If no shape answers the question, draw one simple picture yourself, in the same colors.
 
 ## Your look
 

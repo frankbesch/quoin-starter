@@ -29,14 +29,14 @@ You see the goal and the next step before the work starts.
 
 ### Build and check
 
-More than one model works on it, and one of them starts fresh.
+More than one role works on it, and one of them starts fresh.
 
 | You type | What you get | Where it lives |
 |---|---|---|
 | `brain: your task` | Plans it, builds it in parts, then a fresh reviewer checks it. | `quoin/prompts/brain.md` |
 | `second: file or question` | A critique from another AI company, after your yes. | `quoin/prompts/second.md` |
 | `models` | Sets which model, and how much effort, for each job. | `quoin/MODELS.md` |
-| `check` | Runs the test for the work and shows you the result. | `quoin/AGENTS.md` |
+| `check` | Runs the test for the work and shows you the result. | `AGENTS.md` |
 
 ### Produce and share
 

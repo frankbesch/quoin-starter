@@ -21,7 +21,7 @@ WORDS = [
   ("map", "The goal, items done out of total, and the next step.", "ROADMAP.md"),
   ("queue", "One page of everything open: what waits on you, what is next, what is late.", "pages/"),
   ("brief: your task", "Four lines before the work: goal, files, finish line, test.", "BRIEF.md")]),
- ("Build and check", "More than one model works on it, and one of them starts fresh.", [
+ ("Build and check", "More than one role works on it, and one of them starts fresh.", [
   ("brain: your task", "Plans it, builds it in parts, then a fresh reviewer checks it.", "prompts/brain.md"),
   ("second: file or question", "A critique from another AI company, after your yes.", "prompts/second.md"),
   ("models", "Sets which model, and how much effort, for each job.", "MODELS.md"),
@@ -78,7 +78,7 @@ PAGES = [
  ("Recipe", "Answer ten open questions at once", steps([
    ("Ask for the open decisions on one page.", "cards: the open questions on Acme"),
    ("Open the page from `output/`. Pick on each card. Or press **Accept all recommendations**, then change the ones you do not like.", None),
-   ("Press **Copy answers** and paste them into your AI app. Or press **Save answers** and name the file.", "answers: cards-acme.json, in my downloads")]) +
+   ("Press **Copy answers** and paste them into your AI app. Or press **Save answers** and name the file.", "answers: answers-acme.json, in my downloads")]) +
    '<p class="note"><b>One limit:</b> an answer on a card is never your yes to send, publish, delete or spend. It asks for those one at a time.</p>' +
    see("Each pick, with your note, in your decisions file. A card you left empty stays open.")),
  ("Recipe", "See all your open work on one page", steps([
@@ -164,7 +164,7 @@ col = lambda gs: "<div>" + "".join(f'<h3 style="margin-top:{0 if i == 0 else 11}
 cs = '<div class="cs">' + col([WORDS[0], WORDS[1], WORDS[2]]) + col([WORDS[3], WORDS[4], WORDS[5]]) + '</div><p class="see"><b>Every day:</b> <code>start</code> in the morning, <code>wrap</code> at the end. <b>Every week:</b> <code>improve</code>, then <code>test</code> in a new session. <b>To skip a question:</b> <code>just answer</code>.</p><p class="note"><b>Before anything goes out:</b> read it yourself. It asks for your yes to send, publish, delete or spend, but a rule is a request and a model can miss it. What the app reads goes to the AI company.</p>'
 (O/"docs/cheat-sheet.html").write_text(doc("Quoin cheat sheet", sec("Cheat sheet", f"{N} things to type, and one to skip", cs, (f"Quoin cheat sheet {V} · {src}", "A word counts when it is your whole message, or has a colon after it"))), encoding="utf-8")
 md = ["# Quoin guide", "", f"Version {V}. The full guide is [docs/guide.pdf](docs/guide.pdf). The one-page version is [docs/cheat-sheet.pdf](docs/cheat-sheet.pdf).", "", "## Everything you can type", ""]
-for g, w, rows in WORDS: md += [f"### {g}", "", w, "", "| You type | What you get | Where it lives |", "|---|---|---|"] + [f"| `{a}` | {b} | `quoin/{c}` |" for a, b, c in rows] + [""]
+for g, w, rows in WORDS: md += [f"### {g}", "", w, "", "| You type | What you get | Where it lives |", "|---|---|---|"] + [f"| `{a}` | {b} | `{c if c == 'AGENTS.md' else 'quoin/' + c}` |" for a, b, c in rows] + [""]
 (O/"GUIDE.md").write_text("\n".join(md), encoding="utf-8")
 if "--pdf" in sys.argv:
     for n in ("guide", "cheat-sheet"):

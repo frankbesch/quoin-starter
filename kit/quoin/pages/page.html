@@ -41,7 +41,7 @@ button.go,button[aria-pressed=true]{background:var(--main);color:var(--on)}:focu
 </script>
 <script>
 "use strict";
-const app = document.getElementById("app"), S = v => v == null ? "" : String(v), L = v => Array.isArray(v) ? v : [];
+const app = document.getElementById("app"), S = v => v == null ? "" : String(v), L = v => { if (v == null) return []; if (!Array.isArray(v)) throw new Error("A list in the data is not a list."); return v; };
 // All text goes in as text, never as HTML, so a title cannot run code.
 function el(tag, props, ...kids) {
   const n = document.createElement(tag);
@@ -86,25 +86,27 @@ function cards(D) {
   let old = {}; try { old = JSON.parse(localStorage.getItem(key)) || {}; } catch (e) {}
   C.forEach(c => { const o = old[c.code] || {}, keys = L(c.options).map(x => x.key); state[c.code] = {pick: L(o.pick).filter(k => keys.includes(k)), note: S(o.note)}; });
   const keep = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {} };
-  const open = () => C.filter(c => !state[c.code].pick.length), count = el("b", {id: "count"});
+  if (!C.length) throw new Error("There are no cards in the data.");
+  for (const c of C) { const k = L(c.options).map(o => o.key); if (!k.length || k.some(x => typeof x !== "string" || !x) || new Set(k).size !== k.length) throw new Error("Card " + S(c.code) + ": each option needs its own key, as text."); }
+  const said = c => state[c.code].pick.length > 0 || state[c.code].note.trim() !== "", open = () => C.filter(c => !said(c)), count = el("b", {id: "count"});
   const tally = () => { count.textContent = (C.length - open().length) + " of " + C.length + " answered"; };
   const result = () => ({kind: "quoin-answers", page: S(D.page), built: S(D.built), saved: new Date().toISOString(),
-    answers: C.filter(c => state[c.code].pick.length).map(c => { const p = state[c.code].pick, o = L(c.options);
-      return {code: c.code, title: S(c.title), pick: p, label: o.filter(x => p.includes(x.key)).map(x => S(x.label)), recommended: o.filter(x => x.pick).map(x => x.key), note: state[c.code].note}; }),
+    answers: C.filter(said).map(c => { const p = state[c.code].pick, o = L(c.options);
+      return {code: c.code, title: S(c.title), pick: p, label: p.length ? o.filter(x => p.includes(x.key)).map(x => S(x.label)) : ["own answer"], recommended: o.filter(x => x.pick).map(x => x.key), note: state[c.code].note}; }),
     open: open().map(c => ({code: c.code, title: S(c.title), note: state[c.code].note}))});
-  const text = () => { const r = result(); return ["answers: " + r.page + " (made " + r.built + ")", ...r.answers.map(a => a.code + " " + a.pick.join("+") + " · " + a.title + ": " + a.label.join(", ") + (a.note ? " · Note: " + a.note : "")), ...r.open.map(a => a.code + " no answer · " + a.title + (a.note ? " · Note: " + a.note : ""))].join("\n"); };
+  const text = () => { const r = result(); return ["answers: " + r.page + " (made " + r.built + ")", ...r.answers.map(a => a.code + " " + (a.pick.join("+") || "own answer") + " · " + a.title + ": " + a.label.join(", ") + (a.note ? " · Note: " + a.note : "")), ...r.open.map(a => a.code + " no answer · " + a.title + (a.note ? " · Note: " + a.note : ""))].join("\n"); };
   head(D);
   app.append(el("div", {class: "grid"}, C.map(c => {
     const st = state[c.code], box = el("section", {class: "card", id: "card-" + c.code}), inputs = [];
-    const note = el("textarea", {rows: 1, placeholder: "Note, or your own answer", "aria-label": "Note for " + c.code, oninput: e => { st.note = e.target.value; keep(); }}); note.value = st.note;
-    draw[c.code] = () => { inputs.forEach(i => { i.checked = st.pick.includes(i.value); }); box.classList.toggle("done", st.pick.length > 0); note.value = st.note; };
+    const note = el("textarea", {rows: 1, placeholder: "Note, or your own answer", "aria-label": "Note for " + c.code, oninput: e => { st.note = e.target.value; keep(); box.classList.toggle("done", said(c)); tally(); }}); note.value = st.note;
+    draw[c.code] = () => { inputs.forEach(i => { i.checked = st.pick.includes(i.value); }); box.classList.toggle("done", said(c)); note.value = st.note; };
     box.append(el("h3", {}, el("span", {class: "code"}, S(c.code)), S(c.title)), el("p", {class: "small"}, S(c.why)), c.source ? el("p", {class: "small soft"}, "Source: " + S(c.source)) : "",
       ...L(c.links).map(x => el("p", {class: "small"}, link(x))),
       ...L(c.options).map(o => { const i = el("input", {type: c.multi ? "checkbox" : "radio", name: "q-" + c.code, value: o.key, onchange: () => { st.pick = inputs.filter(x => x.checked).map(x => x.value); keep(); draw[c.code](); tally(); }}); inputs.push(i);
         return el("label", {class: "opt"}, i, el("span", {}, el("b", {}, S(o.label)), o.pick ? el("span", {class: "tag green"}, "Recommended") : "", o.detail ? el("span", {class: "small soft"}, el("br"), S(o.detail)) : "")); }), note);
     draw[c.code](); return box; })));
   bar(count,
-    el("button", {id: "accept", onclick: () => { let n = 0; open().forEach(c => { const r = L(c.options).filter(o => o.pick).map(o => o.key); if (r.length) { state[c.code].pick = c.multi ? r : r.slice(0, 1); n++; draw[c.code](); } }); keep(); tally(); say(n + " recommendation" + (n === 1 ? "" : "s") + " accepted. Your own picks did not change."); }}, "Accept all recommendations"),
+    el("button", {id: "accept", onclick: () => { let n = 0; open().forEach(c => { const r = L(c.options).filter(o => o.pick).map(o => o.key); if (r.length) { state[c.code].pick = c.multi ? r : r.slice(0, 1); n++; draw[c.code](); } }); keep(); tally(); say(n + " recommendation" + (n === 1 ? "" : "s") + " accepted. Your own answers did not change."); }}, "Accept all recommendations"),
     el("button", {id: "save", class: "go", onclick: () => save("answers-" + S(D.page).replace(/[^\w-]+/g, "-") + ".json", result())}, "Save answers"),
     el("button", {id: "copy", onclick: () => copy(text(), "Copied. Paste it into your AI app.")}, "Copy answers"),
     el("button", {id: "clear", onclick: e => { const b = e.currentTarget; if (b.dataset.sure) { C.forEach(c => { state[c.code].pick = []; state[c.code].note = ""; draw[c.code](); }); keep(); tally(); delete b.dataset.sure; b.textContent = "Clear"; say("Cleared."); } else { b.dataset.sure = "1"; b.textContent = "Clear everything?"; setTimeout(() => { delete b.dataset.sure; b.textContent = "Clear"; }, 4000); } }}, "Clear"));
@@ -114,14 +116,14 @@ function cards(D) {
 function queue(D) {
   const q = new URLSearchParams(location.search).get("today"), d = new Date(), two = n => String(n).padStart(2, "0");
   const today = /^\d{4}-\d\d-\d\d$/.test(S(q)) ? q : d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
-  const items = L(D.items).map((x, n) => ({...x, n, due: /^\d{4}-\d\d-\d\d$/.test(S(x.due)) ? x.due : ""})), late = x => x.state !== "done" && x.due && x.due < today;
+  const items = L(D.items).map((x, n) => ({...x, n, odd: S(x.due), due: /^\d{4}-\d\d-\d\d$/.test(S(x.due)) ? x.due : ""})), late = x => x.state !== "done" && x.due && x.due < today;
   const order = (a, b) => (a.due || "9999").localeCompare(b.due || "9999") || a.n - b.n;
   const G = [["yes", "Waiting on my yes"], ["me", "Mine to do"], ["agent", "Ready for the agent"], ["waiting", "Waiting on someone"], ["done", "Done"]], known = G.map(g => g[0]);
   const names = [...new Set([...L(D.projects).map(p => S(p.name)), ...items.map(x => S(x.project))])].filter(Boolean); let pick = "";
   head(D);
   if (S(D.built).slice(0, 10) < today) app.append(el("p", {id: "old", class: "yellow"}, el("b", {}, "This page was made before today. "), "Type queue in your AI app for a new one."));
   const chips = el("div", {class: "row", role: "group", "aria-label": "Show one project"}), body = el("div", {}); app.append(chips, body);
-  const meta = x => [S(x.project), x.due ? "due " + x.due : "no date", x.waits ? "waits on " + S(x.waits) : "", x.source ? "from " + S(x.source) : ""].filter(Boolean).join(" · ");
+  const meta = x => [S(x.project), x.due ? "due " + x.due : x.odd ? "date not clear: " + x.odd : "no date", x.waits ? "waits on " + S(x.waits) : "", x.source ? "from " + S(x.source) : ""].filter(Boolean).join(" · ");
   const ask = x => (x.state === "yes" ? "Show me what needs my yes: " : "brief: ") + S(x.code) + " " + S(x.title);
   const tile = (x, cls) => el("section", {class: "card " + (cls || "") + (x.state === "done" ? " done" : ""), "data-code": x.code}, el("h3", {}, el("span", {class: "code"}, S(x.code)), S(x.title), late(x) ? el("span", {class: "tag red"}, "Late") : x.due === today && x.state !== "done" ? el("span", {class: "tag yellow"}, "Due today") : ""), el("p", {class: "small soft"}, meta(x)), x.state === "done" ? "" : el("button", {onclick: () => copy(ask(x), "Copied " + S(x.code) + ". Paste it into your AI app.")}, "Copy to start"));
   function draw() {

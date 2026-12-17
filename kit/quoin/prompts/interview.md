@@ -21,7 +21,7 @@ Ask these questions, in this order:
 7. When should the agent stop and ask you a question?
 8. What is one mistake an agent has made for you before?
 
-Then draft the rulebook. Use this shape:
+Then draft the rulebook. Start from `quoin/RULEBOOK.md`. Keep rules 2 to 5 and "When to stop and ask", unless I change them. Use this shape:
 
 - Who I am and what this folder is for
 - How to work: five to eight short rules
@@ -36,6 +36,6 @@ Writing rules for the draft:
 - Add each action from my answer to question 4 to the list in `quoin/NEEDS-MY-YES.md`. Show me those lines with the draft.
 - Do not claim the rulebook enforces anything. A rule is a request.
 
-Show the draft in the chat. Do not write or change any file until I say so.
+Show the draft in the chat. Do not write or change any file until I say so. Then save the draft as `quoin/RULEBOOK.md`, and the lines from question 4 in `quoin/NEEDS-MY-YES.md`.
 
 After the draft, list any blanks I still need to fill. Then ask me to read the draft and change any line that is wrong.

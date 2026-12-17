@@ -13,6 +13,7 @@ gate("INSTALL.md names every kit file", not miss, miss)
 refs = {m for f in kit for m in re.findall(r"`((?:quoin|history)/[\w./-]+\.md)`", t[f])} - {"quoin/START.md"}  # only some installs have it
 gate("every file the kit points to exists", all((K/r).is_file() for r in refs), [r for r in refs if not (K/r).is_file()])
 gate("the empty-template marker is in the rulebook and AGENTS.md", "[your name]" in t["quoin/RULEBOOK.md"] and "[your name]" in t["AGENTS.md"])
+gate("pages/README.md gives the real escape for <", "\\u003c" in t["quoin/pages/README.md"] and "as `<`" not in t["quoin/pages/README.md"])
 gate("AGENTS.md is under 60 lines and 8 KB", len(t["AGENTS.md"].splitlines()) < 60 and len(t["AGENTS.md"].encode()) < 8192, (len(t["AGENTS.md"].splitlines()), len(t["AGENTS.md"].encode())))
 D = json.loads((R/"docs/cookbook.json").read_text(encoding="utf-8"))
 gate("the install line is the same in README and cookbook", D["prompt"] in readme and D["prompt"] in (R/"COOKBOOK.md").read_text(encoding="utf-8"))

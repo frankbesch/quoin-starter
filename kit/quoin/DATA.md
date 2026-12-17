@@ -8,7 +8,7 @@ Anything the AI app reads goes to the company that runs the app. Another folder 
 |---|---|---|---|
 | Open | Website text, public documents | Yes | Yes |
 | Ours | Plans, notes, drafts | Yes | Ask me first |
-| Client | Client files, names, numbers | Yes, for a task about that client. Otherwise ask me | Only with that client, after my yes |
+| Client | Client files, names, numbers | Yes, for a task about that client. Otherwise ask me | Only with that client, after my yes. For `second:`, with another AI company, if I say yes to that text |
 | Secret | Passwords, keys, bank and ID numbers | Never | Never |
 
 ## Rules for the agent

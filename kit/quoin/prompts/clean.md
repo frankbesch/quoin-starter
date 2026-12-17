@@ -10,7 +10,7 @@ A long rulebook is followed less well. This reads only. Nothing changes until I 
    - A line that names a file or a tool that is not there.
    - A rule so general that nobody could say if it was followed.
 3. Quote each line with its file. "I found no use of it" is not proof that it is useless; say how far you looked.
-4. Put at most ten on decision cards: keep, shorten (with the new text), join, or retire. Never propose to weaken a line about my yes, or about data. If two of those disagree, show me both and ask.
+4. Put at most ten on decision cards, on a page with a name that starts with `clean-`: keep, shorten (with the new text), join, or retire. Never propose to weaken a line about my yes, or about data. If two of those disagree, show me both and ask.
 5. After my answers, show each change before you save it. A retired rule goes, unchanged, to `quoin/RETIRED.md` with the date and the reason. Never delete a file.
 6. Then offer "test: habits", to see that nothing broke.
 

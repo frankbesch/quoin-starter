@@ -7,3 +7,6 @@ history/*
 .DS_Store
 # Work made for other people stays out of git too.
 output/
+# What you drop in the inbox stays out of git.
+inbox/*
+!inbox/README.md

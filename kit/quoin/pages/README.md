@@ -1,14 +1,14 @@
 # Pages
 
-`page.html` makes two kinds of page: decision cards and the queue. It needs no install and loads nothing from the internet.
+`page.html` makes three kinds of page: decision cards, the queue and the status page. `show.html` makes a one-page view for a reader. They need no install and load nothing from the internet.
 
 ## How to make a page
 
 Use a plain file copy and your normal file edit. Do not write a script for this, and do not leave a helper file behind.
 
-1. Copy `quoin/pages/page.html` to `output/`, with a name such as `cards-weekly-report.html` or `queue.html`. Never change the original.
+1. Copy `quoin/pages/page.html` (or `show.html`, for a view) to `output/`, with a name such as `cards-weekly-report.html` or `queue.html`. Never change the original.
 2. In the copy, replace only the data between `<script type="application/json" id="data">` and the next `</script>`. Keep it valid JSON. Write every `<` inside a text as `<`.
-3. Set `built` to the real date and time from the computer. Take `look` from "Your look" in `quoin/VISUALS.md`: `name` is the company, `main` is a color such as `#1f4e57`. Leave a value empty if it is not set.
+3. Set `built` to the real date and time from the computer. Take `look` from "Your look" in `quoin/VISUALS.md`: `name` is the company, `main` is a color such as `#1f4e57`. For a view, `font` too. Leave a value empty if it is not set.
 4. Read the data block back and check the commas, quotes and codes. If the page finds a mistake, it says so when it opens. Then tell me its path.
 
 Never put a Secret on a page. Do not put Client data on a page that someone else will see. Both are explained in `quoin/DATA.md`.
@@ -48,3 +48,32 @@ Read the newest entry in `quoin/HANDOFF.md`, and each `quoin/ROADMAP*.md`. Use o
 - `due` is a date, or empty. Never invent a date. The page works out what is late and what comes first.
 - `done` and `total` are counted from the roadmap. Never guess them.
 - Each item appears once. Name the file it came from in `source`.
+
+## The status page: `status`
+
+`quoin/prompts/status.md` says what to check. The data has this shape:
+
+```json
+{"kind": "status", "page": "status", "title": "Quoin status", "lead": "Read from the files. Nothing was changed.", "built": "2027-01-15 09:00", "look": {"name": "", "main": ""},
+ "health": [{"code": "H1", "name": "Last wrap", "state": "look", "detail": "2027-01-04, 11 days ago", "source": "HANDOFF.md", "do": "wrap"}],
+ "inventory": [{"name": "Recipes", "items": ["weekly client report"]}],
+ "old": [{"code": "O1", "name": "ROADMAP.md is still a template", "source": "ROADMAP.md"}]}
+```
+
+- `state` is `good`, `look` or `unknown`. `do` is the word to type, or empty.
+
+## A one-page view: `show: [topic]`
+
+Copy `show.html`. Replace the whole data block. Keep `title`, `lead`, `number`, `facts` (three at most) and `decision`; leave one out if there is none. `size` is `page`, `screen`, `phone` or `ultra`. `shape` is one of these six:
+
+```json
+{"type": "flow", "steps": [{"label": "Ask", "detail": "One form", "state": "done"}, {"label": "Draft", "detail": "Same day"}]}
+{"type": "timeline", "points": [{"date": "2027-01-15", "label": "Test starts", "detail": "", "state": "due"}, {"date": "2027-02-01", "label": "Decide"}]}
+{"type": "compare", "columns": ["", "Weekly", "Monthly"], "rows": [["Cost", "$400", "$250"]], "pick": "Weekly"}
+{"type": "bars", "unit": "Hours each week", "bars": [{"label": "Invoices", "value": 12}, {"label": "Reports", "value": 5}]}
+{"type": "roles", "lanes": [{"who": "Owner", "steps": [{"at": 1, "label": "Ask"}, {"at": 3, "label": "Approve"}]}, {"who": "Agent", "steps": [{"at": 2, "label": "Draft"}]}]}
+{"type": "before-after", "before": ["Five days"], "after": ["Two days"]}
+```
+
+- `state` is `done`, `due`, `late`, `stopped`, or left out.
+- A red line at the bottom of the page means it is not ready: too much text, or a mistake in the data. Tell me to look for it, because you may not see the page.

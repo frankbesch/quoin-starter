@@ -134,9 +134,18 @@ function queue(D) {
   }
   draw(); bar(el("b", {id: "count"}, items.filter(x => x.state !== "done").length + " open · " + items.filter(late).length + " late"), el("button", {id: "print", onclick: () => print()}, "Print"));
 }
+function status(D) {
+  const T = {good: ["green", "Good"], look: ["yellow", "Look at this"], unknown: ["red", "Not checked"]}, H = L(D.health), look = H.filter(x => x.state !== "good").length;
+  const word = x => x.do ? el("button", {onclick: () => copy(S(x.do), "Copied. Paste it into your AI app.")}, "Copy: " + S(x.do)) : "";
+  head(D);
+  app.append(el("h2", {}, "Health"), el("div", {class: "grid"}, [...H].sort((a, b) => (a.state === "good") - (b.state === "good")).map(x => { const [c, t] = T[x.state] || T.unknown; return el("section", {class: "card", "data-code": x.code}, el("h3", {}, el("span", {class: "code"}, S(x.code)), S(x.name), el("span", {class: "tag " + c}, t)), el("p", {class: "small"}, S(x.detail)), x.source ? el("p", {class: "small soft"}, "Source: " + S(x.source)) : "", word(x)); })),
+    el("h2", {}, "What is here"), el("div", {class: "grid"}, L(D.inventory).map(g => el("section", {class: "card"}, el("h3", {}, S(g.name) + " (" + L(g.items).length + ")"), el("p", {class: "small"}, L(g.items).map(S).join(" · ") || "None yet")))),
+    el("h2", {}, "Old or unused"), L(D.old).length ? el("div", {class: "grid"}, L(D.old).map(x => el("section", {class: "card", "data-code": x.code}, el("h3", {}, el("span", {class: "code"}, S(x.code)), S(x.name)), x.source ? el("p", {class: "small soft"}, "Source: " + S(x.source)) : ""))) : el("p", {}, "Nothing found."));
+  bar(el("b", {id: "count"}, look + " to look at · " + (H.length - look) + " good"), L(D.old).length ? word({do: "clean"}) : "", el("button", {id: "print", onclick: () => print()}, "Print"));
+}
 try {
-  const D = JSON.parse(document.getElementById("data").textContent), codes = [...L(D.cards), ...L(D.items)].map(x => S(x.code));
+  const D = JSON.parse(document.getElementById("data").textContent), codes = [...L(D.cards), ...L(D.items), ...L(D.health), ...L(D.old)].map(x => S(x.code));
   if (codes.some(c => !c) || new Set(codes).size !== codes.length) throw new Error("Each card or item needs its own code.");
-  look(D.look); if (D.kind === "cards") cards(D); else if (D.kind === "queue") queue(D); else throw new Error("The kind must be cards or queue.");
+  look(D.look); if (D.kind === "cards") cards(D); else if (D.kind === "queue") queue(D); else if (D.kind === "status") status(D); else throw new Error("The kind must be cards, queue or status.");
 } catch (e) { app.replaceChildren(el("h1", {}, "This page could not be built"), el("p", {}, S(e.message)), el("p", {}, "Ask your AI app to fix the data block, then open it again.")); }
 </script></body></html>

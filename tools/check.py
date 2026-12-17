@@ -5,15 +5,15 @@ R = pathlib.Path(__file__).resolve().parents[1]; K = R/"kit"; bad = 0
 def gate(n, ok, d=""):
     global bad; bad += not ok; print("PASS" if ok else "FAIL", n, d)
 kit = sorted(p.relative_to(K).as_posix() for p in K.rglob("*") if p.is_file() and p.name != ".DS_Store")
-WANT = sorted([".gitignore", "AGENTS.md", "CLAUDE.md", "history/.gitignore", "history/README.md"] + ["quoin/"+f for f in ("BRIEF.md", "DECISIONS.md", "HANDOFF.md", "LESSONS.md", "NEEDS-MY-YES.md", "RULEBOOK.md", "TEST.md", "ROADMAP.md", "VISUALS.md", "DATA.md", "recipes/README.md", "pages/README.md", "pages/page.html", "prompts/import-history.md", "prompts/interview.md", "prompts/share.md", "prompts/think-first.md", "prompts/improve.md")])
+WANT = sorted([".gitignore", ".claude/commands/brain.md", "AGENTS.md", "CLAUDE.md", "inbox/README.md", "history/.gitignore", "history/README.md"] + ["quoin/"+f for f in ("BRIEF.md", "DECISIONS.md", "HANDOFF.md", "LESSONS.md", "NEEDS-MY-YES.md", "RULEBOOK.md", "TEST.md", "ROADMAP.md", "VISUALS.md", "DATA.md", "recipes/README.md", "pages/README.md", "pages/page.html", "pages/show.html", "HANDOFF-OLD.md", "RETIRED.md", "MODELS.md", "EVALS.md", *("prompts/"+x+".md" for x in ("brain", "second", "models", "inbox", "status", "clean")), "prompts/import-history.md", "prompts/interview.md", "prompts/share.md", "prompts/think-first.md", "prompts/improve.md")])
 gate("kit holds exactly the expected files", kit == WANT, sorted(set(kit) ^ set(WANT)))
 t = {f: (K/f).read_text(encoding="utf-8") for f in kit}; inst = (R/"INSTALL.md").read_text(encoding="utf-8"); readme = (R/"README.md").read_text(encoding="utf-8")
 miss = [f for f in kit if f.split("quoin/")[-1] not in inst]
 gate("INSTALL.md names every kit file", not miss, miss)
-refs = {m for f in kit for m in re.findall(r"`((?:quoin|history)/[\w./-]+\.md)`", t[f])} - {"quoin/HANDOFF-OLD.md"}  # wrap makes this one later
+refs = {m for f in kit for m in re.findall(r"`((?:quoin|history)/[\w./-]+\.md)`", t[f])} - {"quoin/START.md"}  # only some installs have it
 gate("every file the kit points to exists", all((K/r).is_file() for r in refs), [r for r in refs if not (K/r).is_file()])
 gate("the empty-template marker is in the rulebook and AGENTS.md", "[your name]" in t["quoin/RULEBOOK.md"] and "[your name]" in t["AGENTS.md"])
-gate("AGENTS.md is under 50 lines", len(t["AGENTS.md"].splitlines()) < 50, len(t["AGENTS.md"].splitlines()))
+gate("AGENTS.md is under 60 lines and 8 KB", len(t["AGENTS.md"].splitlines()) < 60 and len(t["AGENTS.md"].encode()) < 8192, (len(t["AGENTS.md"].splitlines()), len(t["AGENTS.md"].encode())))
 D = json.loads((R/"docs/cookbook.json").read_text(encoding="utf-8"))
 gate("the install line is the same in README and cookbook", D["prompt"] in readme and D["prompt"] in (R/"COOKBOOK.md").read_text(encoding="utf-8"))
 words = set(re.findall(r"^\| ([A-Za-z ]+?)(?::| \|)", t["AGENTS.md"], re.M)) - {"I say"}; used = {re.split(r":", s["c"])[0] for p in D["pages"] for s in p["steps"] if s.get("c", "").split(":")[0] in {"start", "brief", "check", "wrap", "lesson", "decision", "test", "import my history"}}

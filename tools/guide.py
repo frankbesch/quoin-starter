@@ -14,15 +14,22 @@ WORDS = [
   ("start", "Where you stopped, what is open, what is next. Five lines.", "HANDOFF.md"),
   ("wrap", "Saves today's decisions, open questions and next steps.", "HANDOFF.md"),
   ("decision: what we chose", "Saves a choice, with the reason and the date.", "DECISIONS.md"),
-  ("import my history", "Finds what still matters in your old ChatGPT and Claude chats.", "prompts/import-history.md")]),
+  ("import my history", "Finds what still matters in your old ChatGPT and Claude chats.", "prompts/import-history.md"),
+  ("capture: your note", "Saves a thought now, unchanged, to sort later.", "prompts/inbox.md"),
+  ("inbox", "Proposes a place for each thing you dropped. You pick.", "prompts/inbox.md")]),
  ("Plan", "You see the goal and the next step before the work starts.", [
   ("map", "The goal, items done out of total, and the next step.", "ROADMAP.md"),
   ("queue", "One page of everything open: what waits on you, what is next, what is late.", "pages/"),
   ("brief: your task", "Four lines before the work: goal, files, finish line, test.", "BRIEF.md")]),
- ("Produce and share", "Work goes out short, clear and checked.", [
-  ("show: your topic", "One page for a busy reader: the message, the proof, the decision you need.", "VISUALS.md"),
-  ("share: your file", "A cleaned copy for you to check. It lists what it found; you say what stays.", "prompts/share.md"),
+ ("Build and check", "More than one model works on it, and one of them starts fresh.", [
+  ("brain: your task", "Plans it, builds it in parts, then a fresh reviewer checks it.", "prompts/brain.md"),
+  ("second: file or question", "A critique from another AI company, after your yes.", "prompts/second.md"),
+  ("models", "Sets which model, and how much effort, for each job.", "MODELS.md"),
   ("check", "Runs the test for the work and shows you the result.", "AGENTS.md")]),
+ ("Produce and share", "Work goes out short, clear and checked.", [
+  ("show: your topic", "One page for a busy reader, sized for paper, a screen or a phone.", "VISUALS.md"),
+  ("look: your brand", "Sets your name, color and font for every page.", "VISUALS.md"),
+  ("share: your file", "A cleaned copy for you to check. It lists what it found; you say what stays.", "prompts/share.md")]),
  ("Think", "The AI helps you decide. It does not decide for you.", [
   ("think: your question", "Asks for your view first, then shows what you missed.", "prompts/think-first.md"),
   ("cards: your topic", "Open decisions on one page. Pick, or accept them all.", "pages/"),
@@ -31,8 +38,10 @@ WORDS = [
   ("lesson: the correction", "Saves a correction. When a lesson repeats, it proposes a rule.", "LESSONS.md"),
   ("recipe: a name", "Saves a task that went well as steps, then runs it by name.", "recipes/"),
   ("improve", "Once a week: proposes a rule, a cut, a recipe, a handover.", "prompts/improve.md"),
-  ("test", "In a new session, shows whether your files are being read.", "TEST.md"),
-  ("what are my Quoin rules", "Quotes your rulebook, and only that.", "RULEBOOK.md")]),
+  ("test", "Shows if your files are being read. Add “: habits” to test five habits.", "TEST.md"),
+  ("what are my Quoin rules", "Quotes your rulebook, and only that.", "RULEBOOK.md"),
+  ("status", "One page: is the system healthy, what is in it, what is old.", "prompts/status.md"),
+  ("clean", "Finds rules that repeat, disagree or no longer help.", "prompts/clean.md")]),
 ]
 N = sum(len(g[2]) for g in WORDS)
 def box(label, items, cls=""): return f'<div class="box {cls}"><h3>{e(label)}</h3><ul>' + "".join(f"<li>{rich(i)}</li>" for i in items) + "</ul></div>"
@@ -53,16 +62,18 @@ PAGES = [
    "**It asks; it does not enforce.** A rule is a request, and a model can miss it. You still read the work.",
    "**What the app reads goes to the AI company.** Quoin helps you choose what it reads. It does not keep data on your computer by itself."]) + "</div>" +
   f'<p class="see"><b>Start here:</b> type <code>start</code> in the morning and <code>wrap</code> at the end of the day. Add a few words each week. There are {N} in all.</p>'),
- ("Inventory, 1 of 2", "Remember, plan, produce", table(WORDS[:3])),
- ("Inventory, 2 of 2", "Think and improve", table(WORDS[3:]) + '<div class="two tight">' + box("It works without a word, too", [
+ ("Inventory, 1 of 3", "Remember and plan", table(WORDS[:2])),
+ ("Inventory, 2 of 3", "Build, share, think", table(WORDS[2:5])),
+ ("Inventory, 3 of 3", "Improve", table(WORDS[5:]) + '<div class="two tight">' + box("It works without a word, too", [
    "It asks for your yes before it sends, publishes, deletes or spends.", "It may ask what you think first, once in a session. Say “just answer” to skip it.",
    "Its rule for passwords, keys and bank numbers: stop, tell you, and save nothing."]) + box("It does not do this", [
-   "It does not enforce a rule with software. You still read the work.", "It does not send, post or run on a schedule by itself.", "It does not read your email or calendar. Your AI app may, if you connect them."]) + "</div>"),
+   "It does not enforce a rule with software. You still read the work.", "It does not send, post, switch models or run on a schedule by itself.", "It does not read your email or calendar. Your AI app may, if you connect them."]) + "</div>"),
  ("Recipe", "Show a busy reader one page", '<div class="two pic"><div>' + steps([
    ("Name the topic and the reader.", "show: where the Acme project stands, for my two managers. Decision: approve the $9,000 test price by Friday"),
-   ("Open the page from `output/`. It opens in any browser and prints on one page.", None),
+   ("Say where it will be read: page, screen, phone or ultra. A page is for print.", None),
+   ("Open it from `output/`. A red line at the bottom means it is not ready: ask for fewer words.", None),
    ("Check each number against its source. Then ask for changes in plain words.", None),
-   ("Put your company name, color and font in `quoin/VISUALS.md` once. Every page uses them.", None)]) +
+   ("Set your look once. Every page uses it.", "look: Acme, #1f4e57, Avenir Next")]) +
    '<p class="note"><b>The visual grammar,</b> or how the page is built: the title is the message. One picture proves it. Three facts at most, each with a source. Green is done, yellow is due, red is late. End on the decision you need.</p></div><figure><img src="example-executive-page.png" alt="A one-page status view with four dated steps, three facts, a price table and the decision"><figcaption>Made in a test, from a request like step 1. The company is invented.</figcaption></figure></div>'),
  ("Recipe", "Answer ten open questions at once", steps([
    ("Ask for the open decisions on one page.", "cards: the open questions on Acme"),
@@ -77,6 +88,26 @@ PAGES = [
    ("Press **Copy to start** on a card, and paste it into your AI app.", None)]) +
    '<p class="note"><b>It is a copy</b> of your files at one moment. After you work, type <code>queue</code> again for a new page.</p>' +
    see("What waits on your yes, what is yours, what the AI can start, and who you are waiting on.")),
+ ("Recipe", "Draw how something works", '<div class="loop">' + "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in [("Flow", "how it works"), ("Timeline", "what happens when"), ("Roles", "who does what")]) + '</div><div class="loop">' + "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in [("Compare", "what to choose"), ("Bars", "which is bigger"), ("Before and after", "what changed")]) + "</div>" + steps([
+   ("Say the question, and it picks one of the six shapes. Or name the shape yourself.", "show: how an invoice gets paid, as roles, for a phone"),
+   ("Read it once as the reader. Cut a step before you shrink anything.", None)]) +
+   '<p class="note"><b>Need more kinds?</b> Two free tools by other people, both open source: <b>archify</b> (github.com/tt-a1i/archify) for systems and flows, and <b>diagram-design</b> (github.com/cathrynlavery/diagram-design) for charts and frameworks. Read their install steps first.</p>'),
+ ("Recipe", "Give a big task to a team of roles", '<div class="loop">' + '<i>→</i>'.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in [("Planner", "writes the parts and the checks"), ("Builders", "do one part each"), ("Reviewer", "starts fresh and looks for mistakes"), ("You", "decide")]) + "</div>" + steps([
+   ("Once: set who does what. It asks about your apps, plans and limits, then proposes.", "models"),
+   ("Give it a task with more than one part. Read the plan, then say go.", "brain: turn these notes into a proposal and a one-page summary"),
+   ("In the Claude app you can also type:", "/brain your task")]) +
+   '<p class="note"><b>It costs more.</b> More roles use more of your plan. For a small task, use <code>brief:</code> and <code>check</code>. You choose the model in your app; the file holds the advice.</p>'),
+ ("Recipe", "Ask a second AI company before it matters", steps([
+   ("Name the file, or ask the question.", "second: the Acme proposal in output"),
+   ("Read what will go to the other company. Say yes, or take more out.", None),
+   ("It runs the other app for you, if that app has its command-line tool installed and signed in. If not, you paste the request into the other app and bring back the answer.", None),
+   ("You see each point with agree, disagree or not sure. You decide.", None)]) +
+   '<p class="note"><b>A second company sees the text.</b> It asks you each time. Names and numbers that the other model does not need come out first.</p>'),
+ ("Recipe", "Drop it now, sort it later", steps([
+   ("A thought in the middle of other work? Save it and go on.", "capture: ask Lee for the sample files"),
+   ("A file? Put it in the folder `inbox/`.", None),
+   ("Once a day, sort. It proposes one place for each, and you pick.", "inbox")]) +
+   see("A next action, a decision, a lesson, or nothing to keep. Sorted files go to `inbox/done/`. It deletes nothing.")),
  ("Recipe", "Share work without sharing too much", steps([
    ("Once: add names to watch for in `quoin/DATA.md`. The AI company sees that list in every session, so leave out a name it must not see.", None),
    ("Name the file and who will receive it.", "share: the Acme status page, for a friend at another company"),
@@ -100,11 +131,16 @@ PAGES = [
    ("Once a week, ask for one improvement of each kind. Approve only what you want.", "improve"),
    ("If your AI app can run a task on a schedule, start with a recipe that only reads and drafts. Never schedule one that sends, deletes or spends.", None)]) +
    see("A correction, then a lesson, then a rule. A good task, then a recipe. Your copy starts to fit your work.")),
+ ("Recipe", "Keep the system healthy", steps([
+   ("Once a week, look at it on one page.", "status"),
+   ("Once a month, or when the rulebook passes 40 lines, cut what no longer helps. It proposes; you pick.", "clean"),
+   ("After a new model or a new rule, test five habits. Does it still ask first? Does it still refuse to save a password?", "test: habits")]) +
+   '<p class="note"><b>Optional, from week 3:</b> memvet is a small free program that checks your files for dead links and broken entries. It runs on a Mac and on Linux. Get it from github.com/frankbesch/memvet.</p>'),
  ("Your first month", "Add one habit a week", '<table class="wk"><tr><th>Week</th><th>Type</th><th>You know it works when</th></tr>' + "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in [
    ("1", "<code>start</code> <code>wrap</code> <code>lesson:</code>", "A new session knows where you stopped, and you did not explain it again."),
-   ("2", "<code>map</code> <code>brief:</code> <code>check</code>", "One real project has a goal, a next step and proof for each item done."),
-   ("3", "<code>show:</code> <code>share:</code>", "Someone read your one page and answered without a meeting."),
-   ("4", "<code>think:</code> <code>recipe:</code> <code>improve</code>", "One recipe runs by name, and one rule came from your own lesson.")]) + "</table>" +
+   ("2", "<code>map</code> <code>brief:</code> <code>check</code> <code>queue</code>", "One real project has a goal, a next step and proof for each item done."),
+   ("3", "<code>show:</code> <code>share:</code> <code>second:</code>", "Someone read your one page and answered without a meeting."),
+   ("4", "<code>brain:</code> <code>recipe:</code> <code>improve</code>", "One recipe runs by name, and one rule came from your own lesson.")]) + "</table>" +
    '<p class="note"><b>Keep it healthy:</b> type <code>test</code> once a week in a new session. Keep the rulebook under 40 lines. Back up the folder the way you back up other private work.</p>'),
 ]
 CSS = """@page{size:11in 8.5in;margin:0}*{box-sizing:border-box;margin:0}body{font-family:"Atkinson Hyperlegible Next","Avenir Next","Segoe UI",Arial,sans-serif;color:#14201c;background:#fff;font-size:13pt;line-height:1.35}
@@ -119,13 +155,13 @@ table{width:100%;border-collapse:collapse;font-size:12.5pt}caption{text-align:le
 .rc{gap:20px}.rc .st{gap:21px}.rc .st li{font-size:17pt;grid-template-columns:46px 1fr}.rc .n{font-size:22pt}.rc code.big{font-size:14.5pt;margin-top:8px}.rc .note,.rc .see{font-size:14.5pt;padding:15px 18px}.rc .loop{font-size:14pt}.rc .loop span{font-size:13pt}.rc .pic .st li{font-size:13.5pt;grid-template-columns:34px 1fr}.rc .pic .st{gap:13px}.rc .pic code.big{font-size:11.5pt}.rc .pic .note{font-size:12.5pt}
 .pic{grid-template-columns:1.02fr 1fr}.pic .st li{font-size:13pt}.pic .st{gap:10px;margin-bottom:12px}.pic code.big{font-size:11pt}figure img{width:100%;border:1px solid #c9d1cc;border-radius:6px}figcaption{font-size:11pt;color:#55615c}
 .note{border-left:6px solid #b5651d;background:#faf4ee;padding:11px 16px}.see{border-left:6px solid #2f7d5b;background:#edf5f0;padding:11px 16px}footer{margin-top:auto;display:flex;justify-content:space-between;font-size:10.5pt;color:#55615c}
-.cs{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;align-items:start}.cs div{break-inside:avoid}.cs h3{color:#8a4a12;border-bottom:2px solid #c9d1cc;margin-bottom:5px}.cs p{display:grid;grid-template-columns:2.05in 1fr;gap:8px;font-size:11pt;line-height:1.2;padding:2px 0}.cs p code{width:fit-content;height:fit-content;font-size:9.5pt}.sheet{gap:9px}.sheet .see,.sheet .note{font-size:11.5pt;padding:7px 13px}.sheet h3{margin-bottom:3px}.cs p.day{display:block;margin-top:16px;padding:10px 14px;line-height:1.5}"""
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;align-items:start}.cs div{break-inside:avoid}.cs h3{color:#8a4a12;border-bottom:2px solid #c9d1cc;margin-bottom:5px}.cs p{display:grid;grid-template-columns:1.95in 1fr;gap:8px;font-size:10.4pt;line-height:1.15;padding:1px 0}.cs p code{width:fit-content;height:fit-content;font-size:8.8pt}.sheet{gap:7px;padding-top:.35in;padding-bottom:.3in}.sheet .see,.sheet .note{font-size:11.5pt;padding:7px 13px}.sheet h3{margin-bottom:3px}"""
 def doc(t, body): return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{t} {V}</title><style>{CSS}</style></head><body>{body}</body></html>'
 def sec(k, t, b, f): return f'<section class="{"rc" if k in ("Recipe", "Your first month") else "sheet" if k == "Cheat sheet" else ""}"><p class="k">{e(k)}</p><h1>{e(t)}</h1>{b}<footer><span>{f[0]}</span><span>{f[1]}</span></footer></section>'
 src = "github.com/frankbesch/quoin-starter"
 (O/"docs/guide.html").write_text(doc("Quoin guide", "".join(sec(k, t, b, (f"Quoin guide {V} · {src}", f"Page {i} of {len(PAGES)}")) for i, (k, t, b) in enumerate(PAGES, 1))), encoding="utf-8")
 col = lambda gs: "<div>" + "".join(f'<h3 style="margin-top:{0 if i == 0 else 11}px">{e(g)}</h3>' + "".join(f"<p><code>{e(a)}</code><span>{e(b)}</span></p>" for a, b, _ in rows) for i, (g, _, rows) in enumerate(gs)) + "</div>"
-cs = '<div class="cs">' + col([WORDS[0], WORDS[2], WORDS[1]]) + col([WORDS[3], WORDS[4]])[:-6] + '<p class="see day"><b>Every day:</b> <code>start</code> in the morning, <code>wrap</code> at the end. <b>Every week:</b> <code>improve</code>, then <code>test</code> in a new session. <b>To skip a question:</b> <code>just answer</code>.</p></div></div><p class="note"><b>Before anything goes out:</b> read it yourself. It asks for your yes to send, publish, delete or spend, but a rule is a request and a model can miss it. What the app reads goes to the AI company.</p>'
+cs = '<div class="cs">' + col([WORDS[0], WORDS[1], WORDS[2]]) + col([WORDS[3], WORDS[4], WORDS[5]]) + '</div><p class="see"><b>Every day:</b> <code>start</code> in the morning, <code>wrap</code> at the end. <b>Every week:</b> <code>improve</code>, then <code>test</code> in a new session. <b>To skip a question:</b> <code>just answer</code>.</p><p class="note"><b>Before anything goes out:</b> read it yourself. It asks for your yes to send, publish, delete or spend, but a rule is a request and a model can miss it. What the app reads goes to the AI company.</p>'
 (O/"docs/cheat-sheet.html").write_text(doc("Quoin cheat sheet", sec("Cheat sheet", f"{N} things to type, and one to skip", cs, (f"Quoin cheat sheet {V} · {src}", "A word counts when it is your whole message, or has a colon after it"))), encoding="utf-8")
 md = ["# Quoin guide", "", f"Version {V}. The full guide is [docs/guide.pdf](docs/guide.pdf). The one-page version is [docs/cheat-sheet.pdf](docs/cheat-sheet.pdf).", "", "## Everything you can type", ""]
 for g, w, rows in WORDS: md += [f"### {g}", "", w, "", "| You type | What you get | Where it lives |", "|---|---|---|"] + [f"| `{a}` | {b} | `quoin/{c}` |" for a, b, c in rows] + [""]

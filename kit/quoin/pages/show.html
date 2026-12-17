@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quoin view</title>
+<style>
+:root{--bg:#fff;--ink:#1a2326;--soft:#52636a;--rule:#cfd6d4;--tint:#eef2f1;--main:#1f4e57;--on:#fff;--green:#256b35;--yellow:#7a5200;--red:#a32020;--font:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;margin:0}html{background:#dfe4e2}body{color:var(--ink);font-family:var(--font)}
+main>*{flex:none}main{width:var(--w);height:var(--h);padding:var(--py) var(--px);background:var(--bg);border-top:calc(var(--b)*.4) solid var(--main);display:flex;flex-direction:column;gap:calc(var(--b)*1.1);font-size:var(--b);line-height:1.35;overflow:hidden;overflow-wrap:anywhere}
+.screen{--w:1920px;--h:1080px;--px:96px;--py:56px;--t:72px;--d:36px;--b:30px;--s:24px;--n:130px}
+.ultra{--w:3440px;--h:1440px;--px:96px;--py:56px;--t:88px;--d:38px;--b:32px;--s:26px;--n:150px}
+.page{--w:816px;--h:1056px;--px:60px;--py:50px;--t:34px;--d:18px;--b:15px;--s:12.5px;--n:56px}
+.phone{--w:390px;--h:844px;--px:22px;--py:34px;--t:28px;--d:17px;--b:16px;--s:13.5px;--n:60px}
+@page{margin:0;size:8.5in 11in}@page screen{size:1920px 1080px}@page ultra{size:3440px 1440px}@page phone{size:390px 844px}
+.screen{page:screen}.ultra{page:ultra}.phone{page:phone}
+h1{font-size:var(--t);line-height:1.08;letter-spacing:-.01em}.lead{font-size:var(--d);color:var(--soft)}.small{font-size:var(--s);color:var(--soft)}
+.num{display:flex;align-items:center;gap:.7em}.num b{font-size:var(--n);line-height:1;color:var(--main);white-space:nowrap}
+.top{display:grid;gap:calc(var(--b)*.6)}.ultra .top{grid-template-columns:2fr 1fr;align-items:end}.ultra .top .lead{grid-column:1}.ultra .num{grid-column:2;grid-row:1/3}
+#shape{font-size:calc(var(--b)*var(--k));--s:calc(var(--b)*var(--k)*.82);padding:calc(var(--b)*.9) 0}.screen #shape,.ultra #shape,.phone #shape{margin:auto 0}.page{--k:1.2}.screen{--k:1.1}.ultra{--k:1.35}.phone{--k:1}.stamp{margin-top:auto}
+.foot{display:grid;gap:calc(var(--b)*.6)}.screen .foot,.ultra .foot{grid-template-columns:3fr 2fr}.facts{padding-left:1.1em;display:grid;gap:.3em}
+.ask{border-left:calc(var(--b)*.35) solid var(--main);background:var(--tint);padding:.7em 1em}.stamp{display:flex;justify-content:space-between;gap:1em}
+.green{color:var(--green)}.yellow{color:var(--yellow)}.red{color:var(--red)}.st{font-size:var(--s);font-weight:700}
+.box{border:2px solid var(--rule);border-radius:.4em;padding:.7em .8em;background:var(--bg);min-width:0}.box.on{border-color:var(--main);background:var(--tint)}
+.flow{display:flex;align-items:stretch;gap:.5em}.flow .box{flex:1}.flow>i{align-self:center;font-style:normal;font-weight:800;color:var(--main)}
+.time{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.8em}.time>div{border-top:.25em solid var(--main);padding-top:.6em;min-width:0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:.5em .6em;border-bottom:2px solid var(--rule)}.on{background:var(--tint)}th.on{box-shadow:inset 0 .25em var(--main)}
+.bars{display:grid;grid-template-columns:minmax(6em,auto) 1fr;gap:.5em .8em;align-items:center}.bars span{display:flex;align-items:center;gap:.5em}.bars i{height:1.4em;background:var(--main);border-radius:.15em;flex:none}
+.roles{display:grid;gap:.4em}.lane{display:grid;gap:.5em;align-items:center;border-bottom:2px solid var(--rule);padding:.4em 0}.lane .box{padding:.4em .6em}.roles .n{color:var(--main);font-weight:800;margin-right:.3em}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:.8em;align-items:center}.ba ul{padding-left:1.1em;margin-top:.4em;display:grid;gap:.3em}.ba>i{font-style:normal;font-weight:800;color:var(--main)}
+.phone .flow{flex-direction:column}.phone .flow{gap:.1em}.phone .flow .box{flex:none;padding:.4em .7em}.phone .flow>i{line-height:1.1}.phone .time{grid-auto-flow:row}.phone .time>div{border-top:0;border-left:.25em solid var(--main);padding:0 0 0 .7em}.phone .ba{grid-template-columns:1fr;text-align:center}.phone .ba .box{text-align:left}.phone .turn{display:inline-block;transform:rotate(90deg)}
+#warn{position:fixed;inset:auto 0 0 0;background:#a32020;color:#fff;font:600 16px/1.4 var(--font);padding:10px 16px}@media print{#warn{display:none}html{background:#fff}main{zoom:1!important}}
+</style></head><body><main id="app"></main>
+<script type="application/json" id="data">
+{
+  "size": "page",
+  "title": "Reports now take two days, not five",
+  "lead": "Invented, to show the shape. Replace this whole block.",
+  "built": "2027-01-15 09:00",
+  "look": {"name": "", "main": "", "font": ""},
+  "number": {"value": "2 days", "label": "from request to report, January"},
+  "shape": {"type": "flow", "steps": [{"label": "Ask", "detail": "One form", "state": "done"}, {"label": "Draft", "detail": "Same day"}, {"label": "Check", "detail": "By the owner"}]},
+  "facts": ["The old way took five days. Source: HANDOFF.md, 2027-01-15"],
+  "decision": {"ask": "Use the new form for every team?", "who": "The managers", "by": "2027-01-22"}
+}
+</script>
+<script>
+"use strict";
+const app = document.getElementById("app"), S = v => v == null ? "" : String(v), L = v => Array.isArray(v) ? v : [];
+// All text goes in as text, never as HTML, so a title cannot run code.
+function el(tag, cls, ...kids) { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids.flat().filter(x => x != null && x !== "")); return n; }
+const STATE = {done: ["green", "Done"], due: ["yellow", "Due"], late: ["red", "Late"], stopped: ["red", "Stopped"]};
+const state = s => STATE[s] ? el("p", "st " + STATE[s][0], STATE[s][1]) : "", need = (a, min, max, what) => { if (a.length < min || a.length > max) throw new Error(what + ": use " + min + " to " + max + ". This page has " + a.length + "."); return a; };
+const SHAPES = {
+  flow: (s, phone) => el("div", "flow", need(L(s.steps), 2, 6, "Steps in a flow").flatMap((x, i) => [i ? el("i", "", phone ? "↓" : "→") : "", el("div", "box" + (x.on ? " on" : ""), el("b", "", S(x.label)), el("p", "small", S(x.detail)), state(x.state))])),
+  timeline: s => el("div", "time", need(L(s.points), 2, 6, "Points on a timeline").map(x => el("div", "", el("p", "small", S(x.date)), el("b", "", S(x.label)), el("p", "small", S(x.detail)), state(x.state)))),
+  compare: s => { const c = need(L(s.columns), 2, 4, "Columns in a comparison"), on = i => i > 0 && c[i] === s.pick ? "on" : "", row = (t, r) => el("tr", "", c.map((_, i) => el(t, on(i), S(r[i])))), b = el("tbody", "", need(L(s.rows), 1, 6, "Rows in a comparison").map(r => row("td", L(r))));
+    if (s.pick && !c.slice(1).includes(s.pick)) throw new Error("The pick must be the name of one column."); return el("div", "", el("table", "", el("thead", "", row("th", c)), b), s.pick ? el("p", "small", "Recommended: " + s.pick) : ""); },
+  bars: s => { const b = need(L(s.bars), 2, 6, "Bars"), v = b.map(x => x.value); if (v.some(x => typeof x !== "number" || !isFinite(x) || x < 0)) throw new Error("Each bar needs a number, zero or more.");
+    const m = Math.max(...v) || 1; return el("div", "", el("div", "bars", b.flatMap(x => { const i = el("i"); i.style.width = 78 * x.value / m + "%"; return [el("b", "", S(x.label)), el("span", "", i, S(x.value))]; })), el("p", "small", S(s.unit))); },
+  roles: (s, phone) => { const lanes = need(L(s.lanes), 2, 5, "Roles"), all = lanes.flatMap(l => L(l.steps)), n = Math.max(...all.map(x => Number(x.at))); if (!(n >= 1 && n <= 6)) throw new Error("Number the steps from 1 to 6."); 
+    return el("div", "roles", lanes.map(l => { const r = el("div", "lane", el("b", "", S(l.who))); if (!phone) r.style.gridTemplateColumns = "1.2fr repeat(" + n + ",1fr)"; L(l.steps).forEach(x => { const b = el("div", "box", el("span", "n", S(x.at)), S(x.label)); if (!phone) b.style.gridColumn = Number(x.at) + 1; r.append(b); }); return r; })); },
+  "before-after": s => { const side = (t, a, on) => el("div", "box" + on, el("b", "", t), el("ul", "", need(L(a), 1, 5, t).map(x => el("li", "", S(x))))); return el("div", "ba", side("Before", s.before, ""), el("i", "", el("span", "turn", "→")), side("After", s.after, " on")); }
+};
+function look(l) {
+  const r = document.documentElement.style, hex = S(l && l.main), font = S(l && l.font).replace(/[^\w .-]/g, ""); if (font) r.setProperty("--font", '"' + font + '",system-ui,Arial,sans-serif');
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) return; const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4), lum = .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+  if (1.05 / (lum + .05) >= 4.5) r.setProperty("--main", hex); // a color that is too light to read on white is not used
+}
+const warn = t => { const w = el("p", "", t); w.id = "warn"; document.body.append(w); };
+try {
+  const D = JSON.parse(document.getElementById("data").textContent), sizes = {screen: [1920, 1080], ultra: [3440, 1440], page: [816, 1056], phone: [390, 844]}, z = sizes[D.size];
+  if (!z) throw new Error("The size must be screen, page, phone or ultra."); const s = D.shape || {}, phone = D.size === "phone";
+  if (!Object.hasOwn(SHAPES, S(s.type))) throw new Error("The shape must be one of: " + Object.keys(SHAPES).join(", ") + ".");
+  document.body.className = D.size; document.title = S(D.title) || "Quoin view"; look(D.look); const d = D.decision, n = D.number;
+  const shape = el("div", "", SHAPES[s.type](s, phone)); shape.id = "shape";
+  app.append(el("div", "top", el("h1", "", S(D.title)), D.lead ? el("p", "lead", S(D.lead)) : "", n && n.value ? el("p", "num", el("b", "", S(n.value)), el("span", "", S(n.label))) : ""), shape,
+    el("div", "foot", el("ul", "facts", need(L(D.facts), 0, 3, "Facts").map(x => el("li", "", S(x)))), d && d.ask ? el("div", "ask", el("b", "", S(d.ask)), el("p", "small", [S(d.who), d.by ? "by " + S(d.by) : ""].filter(Boolean).join(", "))) : ""),
+    el("p", "small stamp", el("span", "", S(D.look && D.look.name)), el("span", "", "Made " + S(D.built))));
+  const fit = () => { app.style.zoom = D.size === "screen" || D.size === "ultra" ? Math.min(1, innerWidth / z[0], innerHeight / z[1]) : 1; }; fit(); addEventListener("resize", fit);
+  const over = [app, shape, ...app.querySelectorAll("*")].some(x => x.scrollWidth > x.clientWidth + 2 && x.clientWidth && getComputedStyle(x).display !== "inline") || app.scrollHeight > app.clientHeight + 2;
+  if (over) warn("This is too much for this size. Cut words or steps, or choose a bigger size. Do not make the text smaller.");
+} catch (e) { document.body.className = "page"; app.replaceChildren(el("h1", "", "This page could not be built"), el("p", "", S(e.message)), el("p", "", "Ask your AI app to fix the data block, then open it again.")); warn("Not ready to share."); }
+</script></body></html>

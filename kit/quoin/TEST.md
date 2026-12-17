@@ -1,5 +1,7 @@
 # Test
 
+This file tests memory: does a new session read your files? `quoin/EVALS.md` tests habits: does it still ask first? Say "test: habits" for that one.
+
 Run this test after a few sessions, or say "test". It shows whether a fresh session starts from your files.
 
 ## How to run it

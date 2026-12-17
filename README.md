@@ -36,11 +36,17 @@ The [guide](docs/guide.pdf) opens with a one-page summary, then lists everything
 | `brief: your task` | It writes four lines before the work: goal, files, finish line, test. |
 | `check` | It runs the test and shows the result. |
 | `wrap` | It saves what was decided and what comes next. |
+| `brain: a task` | It plans the task, builds it in parts and has a fresh reviewer check it. |
+| `second: a file` | It asks another AI company's model for a critique, after your yes. |
+| `models` | It sets which model and how much effort each job gets. |
+| `capture: a note` | It saves the note to sort later. |
+| `inbox` | It proposes a place for each thing you dropped in `inbox/`. |
 | `map` | It shows the goal, what is done and the next step. Use `map: a project` for more than one. |
-| `show: a topic` | It makes a one-page view for a busy reader. |
+| `show: a topic` | It makes a one-page view for a busy reader, for paper, a screen or a phone. |
 | `cards: a topic` | It puts open decisions on one page with buttons. Pick, or accept all its recommendations. |
 | `answers: paste or file` | It records your picks from that page. |
 | `queue` | It makes one page of everything open: what waits on you, what is next, what is late. |
+| `look: your brand` | It sets your name, color and font for every page. |
 | `share: a file` | It makes a cleaned copy for you to check. It can miss things. You send it. |
 | `think: a question` | It asks what you think before it answers. |
 | `recipe: a name` | It saves a task as steps, then runs it by name. |
@@ -48,7 +54,9 @@ The [guide](docs/guide.pdf) opens with a one-page summary, then lists everything
 | `decision: ...` | It saves a choice. |
 | `lesson: ...` | It saves a correction. When a lesson repeats, it proposes a rule. |
 | `import my history` | It finds what still matters in your exported chats. |
-| `test` | In a new session, it shows whether your files are being read. |
+| `test` | In a new session, it shows whether your files are being read. `test: habits` tests five habits. |
+| `status` | It makes one page: is the system healthy, what is in it, what is old. |
+| `clean` | It finds rules that repeat, disagree or no longer help. |
 
 ## What you get
 
@@ -66,21 +74,26 @@ The [guide](docs/guide.pdf) opens with a one-page summary, then lists everything
 | `quoin/ROADMAP.md` | The goal, the stages and the next step. |
 | `quoin/VISUALS.md` | How to show work to a busy reader, and your look. |
 | `quoin/DATA.md` | What the app may read, and what may leave. |
+| `quoin/MODELS.md` | Which model does which job. |
+| `quoin/EVALS.md` | Five tests of its habits, and the results. |
+| `quoin/HANDOFF-OLD.md`, `quoin/RETIRED.md` | Old handoffs and retired rules. Nothing is lost. |
 | `quoin/recipes/` | Tasks you saved as steps. |
-| `quoin/pages/` | The page for decision cards and the queue. It runs in your browser and loads nothing from the internet. |
-| `quoin/prompts/` | The interview, the history import, share, think first and improve. |
+| `quoin/pages/` | The pages for decision cards, the queue, status and one-page views. They run in your browser and load nothing from the internet. |
+| `quoin/prompts/` | The interview, the history import, share, think first, improve, and the steps behind the other words. |
+| `inbox/` | What you drop, until you sort it. |
+| `.claude/commands/brain.md` | Lets you type `/brain` in the Claude app. |
 | `history/` | Your exported chats. |
-| `.gitignore` | Keeps exported chats and `output/` out of git. |
+| `.gitignore` | Keeps exported chats, `inbox/` and `output/` out of git. |
 
 ## Keep your copy private
 
-Your copy will hold your own decisions. Do not fork this repository for daily use: a fork of a public repository is public. The install makes a separate copy with no link back here. If you want yours on GitHub, make a new private repository. Git leaves out the exported chats and everything in `output/`, so back up `output/` another way. Your rules, decisions and handoffs go in, so keep that repository private.
+Your copy will hold your own decisions. Do not fork this repository for daily use: a fork of a public repository is public. The install makes a separate copy with no link back here. If you want yours on GitHub, make a new private repository. Git leaves out the exported chats and everything in `inbox/` and `output/`, so back those up another way. Your rules, decisions and handoffs go in, so keep that repository private.
 
 ## Update or remove it
 
 To update, type the install line again in the same folder. It shows what changed and never replaces your rules, decisions or handoffs.
 
-To remove it, keep the files you want, then delete `AGENTS.md`, `CLAUDE.md`, `.gitignore`, `quoin/` and `history/`. Keep or delete `output/`, which holds the pages you made. If you added "Read quoin/START.md first." to your own file, delete that line.
+To remove it, keep the files you want, then delete `AGENTS.md`, `CLAUDE.md`, `.gitignore`, `.claude/commands/brain.md`, `quoin/`, `inbox/` and `history/`. Keep or delete `output/`, which holds the pages you made. If you added "Read quoin/START.md first." to your own file, delete that line.
 
 ## What it does not do
 

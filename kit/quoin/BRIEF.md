@@ -13,7 +13,7 @@ The agent returns the change and one line of proof: the check it ran and the res
 
 ## Example (invented)
 
-- Goal: Add a date filter to the weekly report.
-- Files: reports/weekly.py, tests/test_weekly.py
-- Done looks like: The report shows only the dates the user picks.
-- Check to run: the test suite, with one new test for the filter.
+- Goal: Acme can decide on the invoice test this week.
+- Files: output/acme-plan.html
+- Done looks like: One page with the price, the dates and the one decision we need.
+- Check to run: Match each price and date to the file it came from. List any that do not match.

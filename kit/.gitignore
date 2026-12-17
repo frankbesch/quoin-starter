@@ -5,3 +5,5 @@ history/*
 !history/README.md
 !history/.gitignore
 .DS_Store
+# Work made for other people stays out of git too.
+output/

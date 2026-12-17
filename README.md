@@ -24,6 +24,10 @@ You do not need a GitHub account. The steps your app follows are in [INSTALL.md]
 
 [COOKBOOK.md](COOKBOOK.md) has eight short pages: install, bring in your old chats, and daily use. There is also a [PDF](docs/cookbook.pdf).
 
+## The guide and the cheat sheet
+
+The [guide](docs/guide.pdf) opens with a one-page summary, then lists everything Quoin can do, then gives a recipe for each job. The [cheat sheet](docs/cheat-sheet.pdf) puts every word on one page.
+
 ## Use it every day
 
 | Type | What happens |
@@ -32,6 +36,12 @@ You do not need a GitHub account. The steps your app follows are in [INSTALL.md]
 | `brief: your task` | It writes four lines before the work: goal, files, finish line, test. |
 | `check` | It runs the test and shows the result. |
 | `wrap` | It saves what was decided and what comes next. |
+| `map` | It shows the goal, what is done and the next step. Use `map: a project` for more than one. |
+| `show: a topic` | It makes a one-page view for a busy reader. |
+| `share: a file` | It makes a cleaned copy for you to check. It can miss things. You send it. |
+| `think: a question` | It asks what you think before it answers. |
+| `recipe: a name` | It saves a task as steps, then runs it by name. |
+| `improve` | Once a week, it proposes small changes. |
 | `decision: ...` | It saves a choice. |
 | `lesson: ...` | It saves a correction. When a lesson repeats, it proposes a rule. |
 | `import my history` | It finds what still matters in your exported chats. |
@@ -42,7 +52,7 @@ You do not need a GitHub account. The steps your app follows are in [INSTALL.md]
 | File | What it holds |
 |---|---|
 | `AGENTS.md` | What the app reads first. It points to the rest. |
-| `CLAUDE.md` | One line that points to `AGENTS.md`. |
+| `CLAUDE.md` | It loads `AGENTS.md` and your main files in the Claude app. |
 | `quoin/RULEBOOK.md` | Who you are, how to work, what counts as done. |
 | `quoin/HANDOFF.md` | Where the last session stopped. |
 | `quoin/DECISIONS.md` | Choices that still hold. |
@@ -50,19 +60,23 @@ You do not need a GitHub account. The steps your app follows are in [INSTALL.md]
 | `quoin/NEEDS-MY-YES.md` | Send, publish, delete, spend: the app asks first. |
 | `quoin/BRIEF.md` | Four lines to write before a task. |
 | `quoin/TEST.md` | Questions that show the files are in use. |
-| `quoin/prompts/` | The interview and the history import. |
+| `quoin/ROADMAP.md` | The goal, the stages and the next step. |
+| `quoin/VISUALS.md` | How to show work to a busy reader, and your look. |
+| `quoin/DATA.md` | What the app may read, and what may leave. |
+| `quoin/recipes/` | Tasks you saved as steps. |
+| `quoin/prompts/` | The interview, the history import, share, think first and improve. |
 | `history/` | Your exported chats. |
-| `.gitignore` | Keeps exported chats out of git. |
+| `.gitignore` | Keeps exported chats and `output/` out of git. |
 
 ## Keep your copy private
 
-Your copy will hold your own decisions. Do not fork this repository for daily use: a fork of a public repository is public. The install makes a separate copy with no link back here. If you want yours on GitHub, make a new private repository. Git leaves out only the exported chats. Your rules, decisions and handoffs go in, so keep that repository private.
+Your copy will hold your own decisions. Do not fork this repository for daily use: a fork of a public repository is public. The install makes a separate copy with no link back here. If you want yours on GitHub, make a new private repository. Git leaves out the exported chats and everything in `output/`, so back up `output/` another way. Your rules, decisions and handoffs go in, so keep that repository private.
 
 ## Update or remove it
 
 To update, type the install line again in the same folder. It shows what changed and never replaces your rules, decisions or handoffs.
 
-To remove it, keep the files you want, then delete `AGENTS.md`, `CLAUDE.md`, `.gitignore`, `quoin/` and `history/`. If you added "Read quoin/START.md first." to your own file, delete that line.
+To remove it, keep the files you want, then delete `AGENTS.md`, `CLAUDE.md`, `.gitignore`, `quoin/` and `history/`. Keep or delete `output/`, which holds the pages you made. If you added "Read quoin/START.md first." to your own file, delete that line.
 
 ## What it does not do
 

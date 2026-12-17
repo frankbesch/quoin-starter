@@ -21,7 +21,7 @@ Read this file first, at the start of every session.
 ## What counts as done
 
 - Done means you bring a receipt.
-- A receipt is a diff, a test result, or the output of a command you ran.
+- A receipt is a diff, a test result, the output of a command you ran, or the finished file with its sources.
 - If you could not check it, say so. Do not call it done.
 
 ## When to stop and ask

@@ -1,6 +1,6 @@
 # Quoin cookbook
 
-Eight pages, version 0.9.1. Built from `docs/cookbook.json`.
+Eight pages, version 0.10.0. Built from `docs/cookbook.json`.
 
 ## 1. Get an app that can open a folder
 

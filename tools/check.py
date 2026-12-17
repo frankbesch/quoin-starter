@@ -5,24 +5,35 @@ R = pathlib.Path(__file__).resolve().parents[1]; K = R/"kit"; bad = 0
 def gate(n, ok, d=""):
     global bad; bad += not ok; print("PASS" if ok else "FAIL", n, d)
 kit = sorted(p.relative_to(K).as_posix() for p in K.rglob("*") if p.is_file() and p.name != ".DS_Store")
-WANT = sorted([".gitignore", "AGENTS.md", "CLAUDE.md", "history/.gitignore", "history/README.md"] + ["quoin/"+f for f in ("BRIEF.md", "DECISIONS.md", "HANDOFF.md", "LESSONS.md", "NEEDS-MY-YES.md", "RULEBOOK.md", "TEST.md", "prompts/import-history.md", "prompts/interview.md")])
+WANT = sorted([".gitignore", "AGENTS.md", "CLAUDE.md", "history/.gitignore", "history/README.md"] + ["quoin/"+f for f in ("BRIEF.md", "DECISIONS.md", "HANDOFF.md", "LESSONS.md", "NEEDS-MY-YES.md", "RULEBOOK.md", "TEST.md", "ROADMAP.md", "VISUALS.md", "DATA.md", "recipes/README.md", "prompts/import-history.md", "prompts/interview.md", "prompts/share.md", "prompts/think-first.md", "prompts/improve.md")])
 gate("kit holds exactly the expected files", kit == WANT, sorted(set(kit) ^ set(WANT)))
 t = {f: (K/f).read_text(encoding="utf-8") for f in kit}; inst = (R/"INSTALL.md").read_text(encoding="utf-8"); readme = (R/"README.md").read_text(encoding="utf-8")
 miss = [f for f in kit if f.split("quoin/")[-1] not in inst]
 gate("INSTALL.md names every kit file", not miss, miss)
-refs = {m for f in kit for m in re.findall(r"`((?:quoin|history)/[\w./-]+\.md)`", t[f])}
+refs = {m for f in kit for m in re.findall(r"`((?:quoin|history)/[\w./-]+\.md)`", t[f])} - {"quoin/HANDOFF-OLD.md"}  # wrap makes this one later
 gate("every file the kit points to exists", all((K/r).is_file() for r in refs), [r for r in refs if not (K/r).is_file()])
 gate("the empty-template marker is in the rulebook and AGENTS.md", "[your name]" in t["quoin/RULEBOOK.md"] and "[your name]" in t["AGENTS.md"])
 gate("AGENTS.md is under 50 lines", len(t["AGENTS.md"].splitlines()) < 50, len(t["AGENTS.md"].splitlines()))
 D = json.loads((R/"docs/cookbook.json").read_text(encoding="utf-8"))
 gate("the install line is the same in README and cookbook", D["prompt"] in readme and D["prompt"] in (R/"COOKBOOK.md").read_text(encoding="utf-8"))
-words = set(re.findall(r"^\| ([a-z ]+?)(?::| \|)", t["AGENTS.md"], re.M)); used = {re.split(r":", s["c"])[0] for p in D["pages"] for s in p["steps"] if s.get("c", "").split(":")[0] in {"start", "brief", "check", "wrap", "lesson", "decision", "test", "import my history"}}
+words = set(re.findall(r"^\| ([A-Za-z ]+?)(?::| \|)", t["AGENTS.md"], re.M)) - {"I say"}; used = {re.split(r":", s["c"])[0] for p in D["pages"] for s in p["steps"] if s.get("c", "").split(":")[0] in {"start", "brief", "check", "wrap", "lesson", "decision", "test", "import my history"}}
 gate("every command in the cookbook is in AGENTS.md", used <= words and len(used) == 8, sorted(used - words))
 with tempfile.TemporaryDirectory() as d:
     subprocess.run([sys.executable, str(R/"tools/build.py"), "--out", d], check=True, capture_output=True); d = pathlib.Path(d)
     gate("COOKBOOK.md and cookbook.html are current", all((R/f).read_text(encoding="utf-8") == (d/f).read_text(encoding="utf-8") for f in ("COOKBOOK.md", "docs/cookbook.html")))
+    subprocess.run([sys.executable, str(R/"tools/guide.py"), "--out", d], check=True, capture_output=True)
+    gate("GUIDE.md, guide.html and cheat-sheet.html are current", all((R/f).read_text(encoding="utf-8") == (d/f).read_text(encoding="utf-8") for f in ("GUIDE.md", "docs/guide.html", "docs/cheat-sheet.html")))
 V = (R/"VERSION").read_text(encoding="utf-8").strip()
 gate("the version is the same in VERSION, AGENTS.md and both download lines", f"Quoin Starter {V} " in t["AGENTS.md"] and inst.count(f"v{V}") == 2)
 H, P = R/"docs/cookbook.html", R/"docs/cookbook.pdf"
 gate("cookbook.pdf carries a stamp of the current cookbook.html", (R/"docs/cookbook.pdf.sha256").read_text().split() == [hashlib.sha256(x.read_bytes()).hexdigest() for x in (H, P)], "run tools/build.py --pdf")
+gw = {re.split(":", w)[0] for w in re.findall(r"^\| `([^`]+)` \|", (R/"GUIDE.md").read_text(encoding="utf-8"), re.M)}
+gate("the guide lists exactly the words in AGENTS.md", gw == words, sorted(gw ^ words))
+gate("CLAUDE.md loads files that exist", all((K/x[1:]).is_file() for x in t["CLAUDE.md"].split()))
+for n in ("guide", "cheat-sheet"): gate(n+".pdf carries a stamp of the current html", (R/f"docs/{n}.pdf.sha256").read_text().split() == [hashlib.sha256((R/f"docs/{n}{x}").read_bytes()).hexdigest() for x in (".html", ".pdf")], "run tools/guide.py --pdf")
+import shutil
+if shutil.which("pdftotext"):
+    for n in ("guide", "cheat-sheet", "cookbook"):
+        pages = subprocess.run(["pdftotext", "-layout", str(R/f"docs/{n}.pdf"), "-"], capture_output=True, text=True).stdout.split("\f")[:-1]
+        gate(n+".pdf shows its footer on every page", pages and all("quoin-starter" in p.strip().splitlines()[-1] for p in pages))
 sys.exit(bool(bad))

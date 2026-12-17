@@ -38,6 +38,9 @@ The [guide](docs/guide.pdf) opens with a one-page summary, then lists everything
 | `wrap` | It saves what was decided and what comes next. |
 | `map` | It shows the goal, what is done and the next step. Use `map: a project` for more than one. |
 | `show: a topic` | It makes a one-page view for a busy reader. |
+| `cards: a topic` | It puts open decisions on one page with buttons. Pick, or accept all its recommendations. |
+| `answers: paste or file` | It records your picks from that page. |
+| `queue` | It makes one page of everything open: what waits on you, what is next, what is late. |
 | `share: a file` | It makes a cleaned copy for you to check. It can miss things. You send it. |
 | `think: a question` | It asks what you think before it answers. |
 | `recipe: a name` | It saves a task as steps, then runs it by name. |
@@ -64,6 +67,7 @@ The [guide](docs/guide.pdf) opens with a one-page summary, then lists everything
 | `quoin/VISUALS.md` | How to show work to a busy reader, and your look. |
 | `quoin/DATA.md` | What the app may read, and what may leave. |
 | `quoin/recipes/` | Tasks you saved as steps. |
+| `quoin/pages/` | The page for decision cards and the queue. It runs in your browser and loads nothing from the internet. |
 | `quoin/prompts/` | The interview, the history import, share, think first and improve. |
 | `history/` | Your exported chats. |
 | `.gitignore` | Keeps exported chats and `output/` out of git. |
@@ -86,4 +90,4 @@ To remove it, keep the files you want, then delete `AGENTS.md`, `CLAUDE.md`, `.g
 
 ## Change it
 
-Issues and pull requests are welcome. Run `python3 tools/check.py` first. MIT license.
+Issues and pull requests are welcome. Run `python3 tools/check.py` and `node tools/test_pages.mjs` first. MIT license.

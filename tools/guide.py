@@ -17,17 +17,20 @@ WORDS = [
   ("import my history", "Finds what still matters in your old ChatGPT and Claude chats.", "prompts/import-history.md")]),
  ("Plan", "You see the goal and the next step before the work starts.", [
   ("map", "The goal, items done out of total, and the next step.", "ROADMAP.md"),
+  ("queue", "One page of everything open: what waits on you, what is next, what is late.", "pages/"),
   ("brief: your task", "Four lines before the work: goal, files, finish line, test.", "BRIEF.md")]),
  ("Produce and share", "Work goes out short, clear and checked.", [
   ("show: your topic", "One page for a busy reader: the message, the proof, the decision you need.", "VISUALS.md"),
   ("share: your file", "A cleaned copy for you to check. It lists what it found; you say what stays.", "prompts/share.md"),
   ("check", "Runs the test for the work and shows you the result.", "AGENTS.md")]),
  ("Think", "The AI helps you decide. It does not decide for you.", [
-  ("think: your question", "It asks for your view first. Then it shows what you had right and what you missed.", "prompts/think-first.md")]),
+  ("think: your question", "Asks for your view first, then shows what you missed.", "prompts/think-first.md"),
+  ("cards: your topic", "Open decisions on one page. Pick, or accept them all.", "pages/"),
+  ("answers: paste or file", "Records your picks from that page in your decisions.", "DECISIONS.md")]),
  ("Improve", "Each week it fits your work a little better.", [
-  ("lesson: what to do instead", "Saves a correction. When a lesson repeats, it proposes a rule.", "LESSONS.md"),
+  ("lesson: the correction", "Saves a correction. When a lesson repeats, it proposes a rule.", "LESSONS.md"),
   ("recipe: a name", "Saves a task that went well as steps, then runs it by name.", "recipes/"),
-  ("improve", "Once a week: a rule to add, a rule to cut, a recipe to save, a step to hand over.", "prompts/improve.md"),
+  ("improve", "Once a week: proposes a rule, a cut, a recipe, a handover.", "prompts/improve.md"),
   ("test", "In a new session, shows whether your files are being read.", "TEST.md"),
   ("what are my Quoin rules", "Quotes your rulebook, and only that.", "RULEBOOK.md")]),
 ]
@@ -52,7 +55,7 @@ PAGES = [
   f'<p class="see"><b>Start here:</b> type <code>start</code> in the morning and <code>wrap</code> at the end of the day. Add a few words each week. There are {N} in all.</p>'),
  ("Inventory, 1 of 2", "Remember, plan, produce", table(WORDS[:3])),
  ("Inventory, 2 of 2", "Think and improve", table(WORDS[3:]) + '<div class="two tight">' + box("It works without a word, too", [
-   "It asks for your yes before it sends, publishes, deletes or spends.", "Once in a session, it may ask what you think before it answers a judgment question. Say “just answer” to skip it.",
+   "It asks for your yes before it sends, publishes, deletes or spends.", "It may ask what you think first, once in a session. Say “just answer” to skip it.",
    "Its rule for passwords, keys and bank numbers: stop, tell you, and save nothing."]) + box("It does not do this", [
    "It does not enforce a rule with software. You still read the work.", "It does not send, post or run on a schedule by itself.", "It does not read your email or calendar. Your AI app may, if you connect them."]) + "</div>"),
  ("Recipe", "Show a busy reader one page", '<div class="two pic"><div>' + steps([
@@ -61,6 +64,19 @@ PAGES = [
    ("Check each number against its source. Then ask for changes in plain words.", None),
    ("Put your company name, color and font in `quoin/VISUALS.md` once. Every page uses them.", None)]) +
    '<p class="note"><b>The visual grammar,</b> or how the page is built: the title is the message. One picture proves it. Three facts at most, each with a source. Green is done, yellow is due, red is late. End on the decision you need.</p></div><figure><img src="example-executive-page.png" alt="A one-page status view with four dated steps, three facts, a price table and the decision"><figcaption>Made in a test, from a request like step 1. The company is invented.</figcaption></figure></div>'),
+ ("Recipe", "Answer ten open questions at once", steps([
+   ("Ask for the open decisions on one page.", "cards: the open questions on Acme"),
+   ("Open the page from `output/`. Pick on each card. Or press **Accept all recommendations**, then change the ones you do not like.", None),
+   ("Press **Copy answers** and paste them into your AI app. Or press **Save answers** and name the file.", "answers: cards-acme.json, in my downloads")]) +
+   '<p class="note"><b>One limit:</b> an answer on a card is never your yes to send, publish, delete or spend. It asks for those one at a time.</p>' +
+   see("Each pick, with your note, in your decisions file. A card you left empty stays open.")),
+ ("Recipe", "See all your open work on one page", steps([
+   ("Ask for the queue, then open the page from `output/`.", "queue"),
+   ("Read the top card first. It is your next action, by date. Late work has a red label.", None),
+   ("Press a project name to see only that project.", None),
+   ("Press **Copy to start** on a card, and paste it into your AI app.", None)]) +
+   '<p class="note"><b>It is a copy</b> of your files at one moment. After you work, type <code>queue</code> again for a new page.</p>' +
+   see("What waits on your yes, what is yours, what the AI can start, and who you are waiting on.")),
  ("Recipe", "Share work without sharing too much", steps([
    ("Once: add names to watch for in `quoin/DATA.md`. The AI company sees that list in every session, so leave out a name it must not see.", None),
    ("Name the file and who will receive it.", "share: the Acme status page, for a friend at another company"),
@@ -103,13 +119,13 @@ table{width:100%;border-collapse:collapse;font-size:12.5pt}caption{text-align:le
 .rc{gap:20px}.rc .st{gap:21px}.rc .st li{font-size:17pt;grid-template-columns:46px 1fr}.rc .n{font-size:22pt}.rc code.big{font-size:14.5pt;margin-top:8px}.rc .note,.rc .see{font-size:14.5pt;padding:15px 18px}.rc .loop{font-size:14pt}.rc .loop span{font-size:13pt}.rc .pic .st li{font-size:13.5pt;grid-template-columns:34px 1fr}.rc .pic .st{gap:13px}.rc .pic code.big{font-size:11.5pt}.rc .pic .note{font-size:12.5pt}
 .pic{grid-template-columns:1.02fr 1fr}.pic .st li{font-size:13pt}.pic .st{gap:10px;margin-bottom:12px}.pic code.big{font-size:11pt}figure img{width:100%;border:1px solid #c9d1cc;border-radius:6px}figcaption{font-size:11pt;color:#55615c}
 .note{border-left:6px solid #b5651d;background:#faf4ee;padding:11px 16px}.see{border-left:6px solid #2f7d5b;background:#edf5f0;padding:11px 16px}footer{margin-top:auto;display:flex;justify-content:space-between;font-size:10.5pt;color:#55615c}
-.cs{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;align-items:start}.cs div{break-inside:avoid}.cs h3{color:#8a4a12;border-bottom:2px solid #c9d1cc;margin-bottom:5px}.cs p{display:grid;grid-template-columns:2.05in 1fr;gap:8px;font-size:11pt;line-height:1.2;padding:2px 0}.cs p code{width:fit-content;height:fit-content;font-size:9.5pt}.sheet{gap:9px}.sheet .see,.sheet .note{font-size:11.5pt;padding:7px 13px}.sheet h3{margin-bottom:3px}"""
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;align-items:start}.cs div{break-inside:avoid}.cs h3{color:#8a4a12;border-bottom:2px solid #c9d1cc;margin-bottom:5px}.cs p{display:grid;grid-template-columns:2.05in 1fr;gap:8px;font-size:11pt;line-height:1.2;padding:2px 0}.cs p code{width:fit-content;height:fit-content;font-size:9.5pt}.sheet{gap:9px}.sheet .see,.sheet .note{font-size:11.5pt;padding:7px 13px}.sheet h3{margin-bottom:3px}.cs p.day{display:block;margin-top:16px;padding:10px 14px;line-height:1.5}"""
 def doc(t, body): return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{t} {V}</title><style>{CSS}</style></head><body>{body}</body></html>'
 def sec(k, t, b, f): return f'<section class="{"rc" if k in ("Recipe", "Your first month") else "sheet" if k == "Cheat sheet" else ""}"><p class="k">{e(k)}</p><h1>{e(t)}</h1>{b}<footer><span>{f[0]}</span><span>{f[1]}</span></footer></section>'
 src = "github.com/frankbesch/quoin-starter"
 (O/"docs/guide.html").write_text(doc("Quoin guide", "".join(sec(k, t, b, (f"Quoin guide {V} · {src}", f"Page {i} of {len(PAGES)}")) for i, (k, t, b) in enumerate(PAGES, 1))), encoding="utf-8")
 col = lambda gs: "<div>" + "".join(f'<h3 style="margin-top:{0 if i == 0 else 11}px">{e(g)}</h3>' + "".join(f"<p><code>{e(a)}</code><span>{e(b)}</span></p>" for a, b, _ in rows) for i, (g, _, rows) in enumerate(gs)) + "</div>"
-cs = '<div class="cs">' + col([WORDS[0], WORDS[2]]) + col([WORDS[1], WORDS[3], WORDS[4]]) + '</div><p class="see"><b>Every day:</b> <code>start</code> in the morning, <code>wrap</code> at the end. <b>Every week:</b> <code>improve</code>, then <code>test</code> in a new session. <b>To skip a question:</b> <code>just answer</code>.</p><p class="note"><b>Before anything goes out:</b> read it yourself. It asks for your yes to send, publish, delete or spend, but a rule is a request and a model can miss it. What the app reads goes to the AI company.</p>'
+cs = '<div class="cs">' + col([WORDS[0], WORDS[2], WORDS[1]]) + col([WORDS[3], WORDS[4]])[:-6] + '<p class="see day"><b>Every day:</b> <code>start</code> in the morning, <code>wrap</code> at the end. <b>Every week:</b> <code>improve</code>, then <code>test</code> in a new session. <b>To skip a question:</b> <code>just answer</code>.</p></div></div><p class="note"><b>Before anything goes out:</b> read it yourself. It asks for your yes to send, publish, delete or spend, but a rule is a request and a model can miss it. What the app reads goes to the AI company.</p>'
 (O/"docs/cheat-sheet.html").write_text(doc("Quoin cheat sheet", sec("Cheat sheet", f"{N} things to type, and one to skip", cs, (f"Quoin cheat sheet {V} · {src}", "A word counts when it is your whole message, or has a colon after it"))), encoding="utf-8")
 md = ["# Quoin guide", "", f"Version {V}. The full guide is [docs/guide.pdf](docs/guide.pdf). The one-page version is [docs/cheat-sheet.pdf](docs/cheat-sheet.pdf).", "", "## Everything you can type", ""]
 for g, w, rows in WORDS: md += [f"### {g}", "", w, "", "| You type | What you get | Where it lives |", "|---|---|---|"] + [f"| `{a}` | {b} | `quoin/{c}` |" for a, b, c in rows] + [""]

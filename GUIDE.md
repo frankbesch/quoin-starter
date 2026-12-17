@@ -1,6 +1,6 @@
 # Quoin guide
 
-Version 0.10.0. The full guide is [docs/guide.pdf](docs/guide.pdf). The one-page version is [docs/cheat-sheet.pdf](docs/cheat-sheet.pdf).
+Version 0.11.0. The full guide is [docs/guide.pdf](docs/guide.pdf). The one-page version is [docs/cheat-sheet.pdf](docs/cheat-sheet.pdf).
 
 ## Everything you can type
 
@@ -22,6 +22,7 @@ You see the goal and the next step before the work starts.
 | You type | What you get | Where it lives |
 |---|---|---|
 | `map` | The goal, items done out of total, and the next step. | `quoin/ROADMAP.md` |
+| `queue` | One page of everything open: what waits on you, what is next, what is late. | `quoin/pages/` |
 | `brief: your task` | Four lines before the work: goal, files, finish line, test. | `quoin/BRIEF.md` |
 
 ### Produce and share
@@ -40,7 +41,9 @@ The AI helps you decide. It does not decide for you.
 
 | You type | What you get | Where it lives |
 |---|---|---|
-| `think: your question` | It asks for your view first. Then it shows what you had right and what you missed. | `quoin/prompts/think-first.md` |
+| `think: your question` | Asks for your view first, then shows what you missed. | `quoin/prompts/think-first.md` |
+| `cards: your topic` | Open decisions on one page. Pick, or accept them all. | `quoin/pages/` |
+| `answers: paste or file` | Records your picks from that page in your decisions. | `quoin/DECISIONS.md` |
 
 ### Improve
 
@@ -48,8 +51,8 @@ Each week it fits your work a little better.
 
 | You type | What you get | Where it lives |
 |---|---|---|
-| `lesson: what to do instead` | Saves a correction. When a lesson repeats, it proposes a rule. | `quoin/LESSONS.md` |
+| `lesson: the correction` | Saves a correction. When a lesson repeats, it proposes a rule. | `quoin/LESSONS.md` |
 | `recipe: a name` | Saves a task that went well as steps, then runs it by name. | `quoin/recipes/` |
-| `improve` | Once a week: a rule to add, a rule to cut, a recipe to save, a step to hand over. | `quoin/prompts/improve.md` |
+| `improve` | Once a week: proposes a rule, a cut, a recipe, a handover. | `quoin/prompts/improve.md` |
 | `test` | In a new session, shows whether your files are being read. | `quoin/TEST.md` |
 | `what are my Quoin rules` | Quotes your rulebook, and only that. | `quoin/RULEBOOK.md` |

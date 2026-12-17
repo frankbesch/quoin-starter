@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 386" width="760" height="386" role="img"><title>The app reads, drafts, builds and checks. It asks for your yes before it sends, publishes, deletes or spends. A rule is a request, and a model can miss it.</title><rect x="1" y="1" width="758" height="384" rx="16" fill="#ffffff" stroke="#c9d1cc" stroke-width="2"/><text x="30" y="50" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#14201c" text-anchor="start">It asks before what you cannot take back</text>
+<rect x="30" y="78" width="270" height="250" rx="12" fill="#edf5f0" stroke="#2f7d5b" stroke-width="3"/>
+<text x="165" y="116" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#2f7d5b" text-anchor="middle">Your AI app works</text>
+<text x="165" y="160" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#14201c" text-anchor="middle">read your files</text>
+<text x="165" y="200" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#14201c" text-anchor="middle">draft</text>
+<text x="165" y="240" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#14201c" text-anchor="middle">build</text>
+<text x="165" y="280" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#14201c" text-anchor="middle">check</text>
+<rect x="336" y="78" width="88" height="250" rx="12" fill="#faf4ee" stroke="#8a4a12" stroke-width="3"/>
+<text x="380" y="196" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#8a4a12" text-anchor="middle">Your</text>
+<text x="380" y="226" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#8a4a12" text-anchor="middle">yes</text>
+<polyline points="302,203 326,203" fill="none" stroke="#55615c" stroke-width="3" stroke-linejoin="round"/>
+<path d="M332,203 l-13,-8 l0,16 z" fill="#55615c"/>
+<polyline points="426,203 450,203" fill="none" stroke="#55615c" stroke-width="3" stroke-linejoin="round"/>
+<path d="M456,203 l-13,-8 l0,16 z" fill="#55615c"/>
+<rect x="460" y="78" width="270" height="250" rx="12" fill="#ffffff" stroke="#8a4a12" stroke-width="3"/>
+<text x="595" y="116" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#8a4a12" text-anchor="middle">Then, one at a time</text>
+<text x="595" y="160" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#14201c" text-anchor="middle">send</text>
+<text x="595" y="200" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#14201c" text-anchor="middle">publish</text>
+<text x="595" y="240" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#14201c" text-anchor="middle">delete</text>
+<text x="595" y="280" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#14201c" text-anchor="middle">spend</text>
+<text x="380" y="362" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#55615c" text-anchor="middle">A rule is a request. A model can miss it, so you still read the work.</text></svg>

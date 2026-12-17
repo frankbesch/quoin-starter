@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img"><title>A planner splits the task, builders make the parts, and a reviewer who starts fresh looks for faults. You approve the plan and read the result.</title><rect x="1" y="1" width="758" height="398" rx="16" fill="#14201c" stroke="#3b4a44" stroke-width="2"/><text x="30" y="50" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#eef2ef" text-anchor="start">The one who checks is not the one who built</text>
+<rect x="30" y="96" width="220" height="124" rx="12" fill="#1b2f34" stroke="#8cc6d1" stroke-width="3"/>
+<circle cx="58" cy="126" r="17" fill="#8cc6d1"/>
+<text x="58" y="133" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#14201c" text-anchor="middle">1</text>
+<text x="84" y="134" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#8cc6d1" text-anchor="start">Planner</text>
+<text x="140" y="172" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#eef2ef" text-anchor="middle">splits the task</text>
+<text x="140" y="197" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#eef2ef" text-anchor="middle">into parts</text>
+<polyline points="251,158 262,158" fill="none" stroke="#b3beb8" stroke-width="3" stroke-linejoin="round"/>
+<path d="M268,158 l-13,-8 l0,16 z" fill="#b3beb8"/>
+<rect x="270" y="96" width="220" height="124" rx="12" fill="#1b2f34" stroke="#8cc6d1" stroke-width="3"/>
+<circle cx="298" cy="126" r="17" fill="#8cc6d1"/>
+<text x="298" y="133" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#14201c" text-anchor="middle">2</text>
+<text x="324" y="134" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#8cc6d1" text-anchor="start">Builders</text>
+<text x="380" y="172" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#eef2ef" text-anchor="middle">make the parts,</text>
+<text x="380" y="197" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#eef2ef" text-anchor="middle">one each</text>
+<polyline points="491,158 502,158" fill="none" stroke="#b3beb8" stroke-width="3" stroke-linejoin="round"/>
+<path d="M508,158 l-13,-8 l0,16 z" fill="#b3beb8"/>
+<rect x="510" y="96" width="220" height="124" rx="12" fill="#33261a" stroke="#eab17c" stroke-width="3"/>
+<circle cx="538" cy="126" r="17" fill="#eab17c"/>
+<text x="538" y="133" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#14201c" text-anchor="middle">3</text>
+<text x="564" y="134" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#eab17c" text-anchor="start">Reviewer</text>
+<text x="620" y="172" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#eef2ef" text-anchor="middle">starts fresh,</text>
+<text x="620" y="197" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#eef2ef" text-anchor="middle">looks for faults</text>
+<polyline points="620,224 620,262 380,262 380,232" fill="none" stroke="#eab17c" stroke-width="3" stroke-linejoin="round"/>
+<path d="M380,226 l8,13 l-16,0 z" fill="#eab17c"/>
+<text x="500" y="288" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#eab17c" text-anchor="middle">faults go back to be fixed</text>
+<rect x="30" y="312" width="700" height="64" rx="12" fill="#1a3026" stroke="#85cfa9" stroke-width="3"/>
+<text x="380" y="351" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#85cfa9" text-anchor="middle">You approve the plan first, and read the result last</text></svg>

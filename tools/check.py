@@ -31,6 +31,13 @@ gate("cookbook.pdf carries a stamp of the current cookbook.html", (R/"docs/cookb
 gw = {re.split(":", w)[0] for w in re.findall(r"^\| `([^`]+)` \|", (R/"GUIDE.md").read_text(encoding="utf-8"), re.M)}
 gate("the guide lists exactly the words in AGENTS.md", gw == words, sorted(gw ^ words))
 gate("CLAUDE.md loads files that exist", all((K/x[1:]).is_file() for x in t["CLAUDE.md"].split()))
+with tempfile.TemporaryDirectory() as d:
+    subprocess.run([sys.executable, str(R/"tools/visuals.py"), "--out", d], check=True, capture_output=True)
+    gate("the README diagrams are current", all(f.read_bytes() == (R/"docs/img"/f.name).read_bytes() for f in (pathlib.Path(d)/"docs/img").glob("*.svg")), "run tools/visuals.py")
+pics = re.findall(r'(?:src|srcset|href)="([^"]+)"', readme) + [x for x in re.findall(r"\]\(([^)#]+)\)", readme) if "://" not in x]
+gate("every README picture and file link exists", all((R/x).is_file() for x in pics), str([x for x in pics if not (R/x).is_file()]))
+gate("every README picture has alt text", len(re.findall(r'<img alt="[^"]{20,}"', readme)) == readme.count("<img"))
+gate("the cheat sheet picture matches the PDF", (R/"docs/img/cheat-sheet.png.sha256").read_text().strip() == hashlib.sha256((R/"docs/cheat-sheet.pdf").read_bytes()).hexdigest(), "draw docs/img/cheat-sheet.png again")
 for n in ("guide", "cheat-sheet"): gate(n+".pdf carries a stamp of the current html", (R/f"docs/{n}.pdf.sha256").read_text().split() == [hashlib.sha256((R/f"docs/{n}{x}").read_bytes()).hexdigest() for x in (".html", ".pdf")], "run tools/guide.py --pdf")
 import shutil
 if shutil.which("pdftotext"):

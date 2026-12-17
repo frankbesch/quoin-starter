@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 352" width="760" height="352" role="img"><title>Type start, brief, check and wrap. Wrap saves to your files, and the next start reads them.</title><rect x="1" y="1" width="758" height="350" rx="16" fill="#ffffff" stroke="#c9d1cc" stroke-width="2"/><text x="30" y="50" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#14201c" text-anchor="start">Each day starts where the last one stopped</text>
+<rect x="30" y="80" width="160" height="124" rx="12" fill="#e9f1f2" stroke="#1f4e57" stroke-width="2"/>
+<text x="110" y="118" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="23" font-weight="700" fill="#1f4e57" text-anchor="middle">start</text>
+<text x="110" y="152" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#14201c" text-anchor="middle">where you</text>
+<text x="110" y="176" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#14201c" text-anchor="middle">stopped</text>
+<polyline points="191,142 202,142" fill="none" stroke="#55615c" stroke-width="3" stroke-linejoin="round"/>
+<path d="M208,142 l-13,-8 l0,16 z" fill="#55615c"/>
+<rect x="210" y="80" width="160" height="124" rx="12" fill="#e9f1f2" stroke="#1f4e57" stroke-width="2"/>
+<text x="290" y="118" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="23" font-weight="700" fill="#1f4e57" text-anchor="middle">brief:</text>
+<text x="290" y="152" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#14201c" text-anchor="middle">what done</text>
+<text x="290" y="176" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#14201c" text-anchor="middle">means</text>
+<polyline points="371,142 382,142" fill="none" stroke="#55615c" stroke-width="3" stroke-linejoin="round"/>
+<path d="M388,142 l-13,-8 l0,16 z" fill="#55615c"/>
+<rect x="390" y="80" width="160" height="124" rx="12" fill="#e9f1f2" stroke="#1f4e57" stroke-width="2"/>
+<text x="470" y="118" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="23" font-weight="700" fill="#1f4e57" text-anchor="middle">check</text>
+<text x="470" y="152" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#14201c" text-anchor="middle">proof that</text>
+<text x="470" y="176" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#14201c" text-anchor="middle">it works</text>
+<polyline points="551,142 562,142" fill="none" stroke="#55615c" stroke-width="3" stroke-linejoin="round"/>
+<path d="M568,142 l-13,-8 l0,16 z" fill="#55615c"/>
+<rect x="570" y="80" width="160" height="124" rx="12" fill="#e9f1f2" stroke="#1f4e57" stroke-width="2"/>
+<text x="650" y="118" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="23" font-weight="700" fill="#1f4e57" text-anchor="middle">wrap</text>
+<text x="650" y="152" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#14201c" text-anchor="middle">save it for</text>
+<text x="650" y="176" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#14201c" text-anchor="middle">next time</text>
+<rect x="190" y="264" width="380" height="64" rx="12" fill="#edf5f0" stroke="#2f7d5b" stroke-width="3"/>
+<text x="380" y="303" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#2f7d5b" text-anchor="middle">Your files remember</text>
+<polyline points="650,208 650,296 580,296" fill="none" stroke="#2f7d5b" stroke-width="3" stroke-linejoin="round"/>
+<path d="M574,296 l13,8 l0,-16 z" fill="#2f7d5b"/>
+<polyline points="188,296 110,296 110,216" fill="none" stroke="#2f7d5b" stroke-width="3" stroke-linejoin="round"/>
+<path d="M110,210 l8,13 l-16,0 z" fill="#2f7d5b"/></svg>

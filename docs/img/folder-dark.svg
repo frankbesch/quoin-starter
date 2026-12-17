@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 438" width="760" height="438" role="img"><title>Three AI apps read and write one folder of text files on your computer: rulebook, handoff, decisions and lessons.</title><rect x="1" y="1" width="758" height="436" rx="16" fill="#14201c" stroke="#3b4a44" stroke-width="2"/><text x="30" y="50" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#eef2ef" text-anchor="start">Change the app. Keep the memory.</text>
+<rect x="30" y="80" width="220" height="74" rx="12" fill="#1b2f34" stroke="#8cc6d1" stroke-width="2"/>
+<text x="140" y="112" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#8cc6d1" text-anchor="middle">Claude app</text>
+<text x="140" y="138" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#b3beb8" text-anchor="middle">today</text>
+<polyline points="140,168 140,206" fill="none" stroke="#b3beb8" stroke-width="3" stroke-linejoin="round"/>
+<path d="M140,212 l-8,-13 l16,0 z" fill="#b3beb8"/>
+<path d="M140,162 l8,13 l-16,0 z" fill="#b3beb8"/>
+<rect x="270" y="80" width="220" height="74" rx="12" fill="#1b2f34" stroke="#8cc6d1" stroke-width="2"/>
+<text x="380" y="112" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#8cc6d1" text-anchor="middle">ChatGPT app</text>
+<text x="380" y="138" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#b3beb8" text-anchor="middle">tomorrow</text>
+<polyline points="380,168 380,206" fill="none" stroke="#b3beb8" stroke-width="3" stroke-linejoin="round"/>
+<path d="M380,212 l-8,-13 l16,0 z" fill="#b3beb8"/>
+<path d="M380,162 l8,13 l-16,0 z" fill="#b3beb8"/>
+<rect x="510" y="80" width="220" height="74" rx="12" fill="#1b2f34" stroke="#8cc6d1" stroke-width="2"/>
+<text x="620" y="112" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#8cc6d1" text-anchor="middle">The next app</text>
+<text x="620" y="138" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#b3beb8" text-anchor="middle">some day</text>
+<polyline points="620,168 620,206" fill="none" stroke="#b3beb8" stroke-width="3" stroke-linejoin="round"/>
+<path d="M620,212 l-8,-13 l16,0 z" fill="#b3beb8"/>
+<path d="M620,162 l8,13 l-16,0 z" fill="#b3beb8"/>
+<rect x="30" y="218" width="700" height="196" rx="12" fill="#1a3026" stroke="#85cfa9" stroke-width="3"/>
+<text x="52" y="252" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#85cfa9" text-anchor="start">One folder of text files, on your computer</text>
+<rect x="52" y="270" width="322" height="56" rx="12" fill="#14201c" stroke="#3b4a44" stroke-width="2"/>
+<text x="66" y="294" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#eef2ef" text-anchor="start">RULEBOOK.md</text>
+<text x="66" y="316" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#b3beb8" text-anchor="start">how you work</text>
+<rect x="384" y="270" width="322" height="56" rx="12" fill="#14201c" stroke="#3b4a44" stroke-width="2"/>
+<text x="398" y="294" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#eef2ef" text-anchor="start">HANDOFF.md</text>
+<text x="398" y="316" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#b3beb8" text-anchor="start">where you stopped</text>
+<rect x="52" y="336" width="322" height="56" rx="12" fill="#14201c" stroke="#3b4a44" stroke-width="2"/>
+<text x="66" y="360" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#eef2ef" text-anchor="start">DECISIONS.md</text>
+<text x="66" y="382" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#b3beb8" text-anchor="start">what you chose</text>
+<rect x="384" y="336" width="322" height="56" rx="12" fill="#14201c" stroke="#3b4a44" stroke-width="2"/>
+<text x="398" y="360" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#eef2ef" text-anchor="start">LESSONS.md</text>
+<text x="398" y="382" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#b3beb8" text-anchor="start">what went wrong once</text></svg>
